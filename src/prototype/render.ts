@@ -1,6 +1,7 @@
 import joplin from 'api';
 import { log } from './log';
 import { RecentNote } from './notes';
+import { excerpt as excerptOf } from '../notes/excerpt';
 
 // Renders the start of each note body with Joplin's `renderMarkup` command
 // (requirements U-10, docs/research/2026-12-01_markdown-rendering-for-thumbnails.md).
@@ -37,22 +38,10 @@ export function setExcerptLimits(lines: number, chars: number) {
 }
 const SEPARATOR = 'RUNPROTOTYPESEPARATOR';
 
-// The start of the body. A code block cut in the middle is closed, so that it
-// does not swallow what follows (or, in batch mode, the next notes).
+// v0.4.0: the start of the body comes from the production module
+// (src/notes/excerpt.ts, design section 4.3).
 export function excerpt(note: RecentNote): string {
-	const body = note.body || '';
-	if (note.markup_language !== MARKDOWN) return body.slice(0, EXCERPT_MAX_CHARS * 2);
-	let lines = body.split('\n').slice(0, EXCERPT_MAX_LINES);
-	let text = lines.join('\n');
-	if (text.length > EXCERPT_MAX_CHARS) {
-		text = text.slice(0, EXCERPT_MAX_CHARS);
-		lines = text.split('\n');
-	}
-	const fences = lines.filter(line => /^\s*(```|~~~)/.test(line)).length;
-	if (fences % 2 === 1) text += '\n```';
-	const mathBlocks = lines.filter(line => /^\s*\$\$\s*$/.test(line)).length;
-	if (mathBlocks % 2 === 1) text += '\n$$';
-	return text;
+	return excerptOf(note.body, note.markup_language, { maxLines: EXCERPT_MAX_LINES, maxChars: EXCERPT_MAX_CHARS });
 }
 
 const renderOptions = {

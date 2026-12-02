@@ -1,7 +1,7 @@
 import joplin from 'api';
 import { ToastType } from 'api/types';
 import { escapeHtml, log, timeLabel } from './log';
-import { DateTimeFormat } from './dateFormat';
+import { DateTimeFormat } from '../ui/dateFormat';
 import { displayTitle, fetchFolderTitles, fetchRecentNotes, formatNoteTime, joplinDateTimeFormat, RecentNote, selectedNoteId } from './notes';
 import { PluginAsset, renderThumbnails, RenderMode, setExcerptLimits } from './render';
 import { GRID_KEYS, LIST_KEYS, readListFilter, readSettings } from '../settings';

@@ -22,6 +22,10 @@ export interface Strings {
 	togglePanelCommand: string;
 	refresh: string;
 	close: string;
+	// Title of a note without a title (design D-2).
+	untitled: string;
+	// Relative date under a minute (design section 4.5).
+	justNow: string;
 	// Settings (design section 3).
 	settingsSectionDescription: string;
 	// Label and description (without the default) of each setting, by key.
@@ -52,6 +56,10 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 		togglePanelCommand: t._('Toggle the recently updated notes panel'),
 		refresh: t._('Refresh'),
 		close: t._('Close'),
+		// TRANSLATORS: Shown instead of the title of a note that has no title.
+		untitled: t._('(Untitled)'),
+		// TRANSLATORS: Date of a note updated less than a minute ago (other dates are e.g. "5 minutes ago").
+		justNow: t._('Just now'),
 
 		// TRANSLATORS: Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
 		settingsSectionDescription: t._('The settings for the look of the grid are under "Show Advanced Settings".'),

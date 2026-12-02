@@ -9,232 +9,242 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/ui/i18n.ts:100
-msgid "The space around the note title, the date and the notebook name."
+msgid "The space inside the thumbnail above and below the note, before it is shrunk."
+msgstr ""
+
+#: src/ui/i18n.ts:101
+msgid "The space inside the thumbnail on the left and right of the note, before it is shrunk."
+msgstr ""
+
+#: src/ui/i18n.ts:102
+msgid "The most lines from the start of the note drawn in a thumbnail (Markdown notes). More lines take longer to draw."
 msgstr ""
 
 #: src/ui/i18n.ts:103
+msgid "The most characters from the start of the note drawn in a thumbnail. HTML notes get up to twice as many. More characters take longer to draw."
+msgstr ""
+
+#: src/ui/i18n.ts:104
+msgid "The size of the note title under the thumbnail."
+msgstr ""
+
+#: src/ui/i18n.ts:105
+msgid "The size of the date and the notebook name under the thumbnail."
+msgstr ""
+
+#: src/ui/i18n.ts:106
+msgid "100 is as strong as the note title. A smaller value is fainter."
+msgstr ""
+
+#: src/ui/i18n.ts:107
+msgid "The height of each line (CSS line-height), relative to the font size. The font size does not change: a larger value adds space between the lines."
+msgstr ""
+
+#: src/ui/i18n.ts:108
+msgid "The space around the note title, the date and the notebook name."
+msgstr ""
+
+#: src/ui/i18n.ts:111
 #. Choice of the setting "Notes to show".
 msgid "The newest notes, up to the maximum number"
 msgstr ""
 
-#: src/ui/i18n.ts:105
+#: src/ui/i18n.ts:113
 #. Choice of the setting "Notes to show".
 msgid "Notes updated within the number of days (up to the maximum number)"
 msgstr ""
 
-#: src/ui/i18n.ts:107
+#: src/ui/i18n.ts:115
 #. Choice of the setting "Date display", e.g. "5 minutes ago".
 msgid "Relative (5 minutes ago)"
 msgstr ""
 
-#: src/ui/i18n.ts:109
+#: src/ui/i18n.ts:117
 #. Choice of the setting "Date display".
 msgid "Date and time"
 msgstr ""
 
-#: src/ui/i18n.ts:111
+#: src/ui/i18n.ts:119
 #. The default of an on/off setting (checked).
 msgid "On"
 msgstr ""
 
-#: src/ui/i18n.ts:116
+#: src/ui/i18n.ts:124
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} px (from {min} to {max})."
 msgstr ""
 
-#: src/ui/i18n.ts:118
+#: src/ui/i18n.ts:126
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value}% (from {min} to {max})."
 msgstr ""
 
-#: src/ui/i18n.ts:120
+#: src/ui/i18n.ts:128
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} lines (from {min} to {max})."
 msgstr ""
 
-#: src/ui/i18n.ts:122
+#: src/ui/i18n.ts:130
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} characters (from {min} to {max})."
 msgstr ""
 
-#: src/ui/i18n.ts:124
+#: src/ui/i18n.ts:132
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} notes (from {min} to {max})."
 msgstr ""
 
-#: src/ui/i18n.ts:126
+#: src/ui/i18n.ts:134
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} days (from {min} to {max})."
 msgstr ""
 
-#: src/ui/i18n.ts:130
+#: src/ui/i18n.ts:138
 #. End of a setting's description. {choice} is the default choice or "On".
 msgid "Default: {choice}."
 msgstr ""
 
-#: src/ui/i18n.ts:50
+#: src/ui/i18n.ts:54
 #. Command (menu item, toolbar button): shows the notes as cards with thumbnails in the editor area.
 msgid "Show recently updated notes as a grid"
 msgstr ""
 
-#: src/ui/i18n.ts:52
+#: src/ui/i18n.ts:56
 #. Command (menu item): shows or hides the panel with the list of notes.
 msgid "Toggle the recently updated notes panel"
 msgstr ""
 
-#: src/ui/i18n.ts:53
+#: src/ui/i18n.ts:57
 msgid "Refresh"
 msgstr ""
 
-#: src/ui/i18n.ts:54
+#: src/ui/i18n.ts:58
 msgid "Close"
 msgstr ""
 
-#: src/ui/i18n.ts:57
+#: src/ui/i18n.ts:60
+#. Shown instead of the title of a note that has no title.
+msgid "(Untitled)"
+msgstr ""
+
+#: src/ui/i18n.ts:62
+#. Date of a note updated less than a minute ago (other dates are e.g. "5 minutes ago").
+msgid "Just now"
+msgstr ""
+
+#: src/ui/i18n.ts:65
 #. Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
 msgid "The settings for the look of the grid are under \"Show Advanced Settings\"."
 msgstr ""
 
-#: src/ui/i18n.ts:59
+#: src/ui/i18n.ts:67
 msgid "Maximum number of notes"
 msgstr ""
 
-#: src/ui/i18n.ts:61
+#: src/ui/i18n.ts:69
 #. Setting: how the notes to show are chosen (the newest ones, or the ones updated within some days).
 msgid "Notes to show"
 msgstr ""
 
-#: src/ui/i18n.ts:62
+#: src/ui/i18n.ts:70
 msgid "Number of days"
 msgstr ""
 
-#: src/ui/i18n.ts:64
+#: src/ui/i18n.ts:72
 #. Setting: show dates as "5 minutes ago" or as a date and time.
 msgid "Date display"
 msgstr ""
 
-#: src/ui/i18n.ts:65
+#: src/ui/i18n.ts:73
 msgid "Show to-dos"
 msgstr ""
 
-#: src/ui/i18n.ts:67
+#: src/ui/i18n.ts:75
 #. The grid settings start with "Grid:" so that they are easy to find among the advanced settings.
 msgid "Grid: minimum card width (px)"
 msgstr ""
 
-#: src/ui/i18n.ts:68
+#: src/ui/i18n.ts:76
 msgid "Grid: space between cards (px)"
 msgstr ""
 
-#: src/ui/i18n.ts:69
+#: src/ui/i18n.ts:77
 msgid "Grid: thumbnail height (px)"
 msgstr ""
 
-#: src/ui/i18n.ts:70
+#: src/ui/i18n.ts:78
 msgid "Grid: thumbnail scale (%)"
 msgstr ""
 
-#: src/ui/i18n.ts:71
+#: src/ui/i18n.ts:79
 msgid "Grid: thumbnail padding at the top and bottom (px)"
 msgstr ""
 
-#: src/ui/i18n.ts:72
+#: src/ui/i18n.ts:80
 msgid "Grid: thumbnail padding on the left and right (px)"
 msgstr ""
 
-#: src/ui/i18n.ts:73
+#: src/ui/i18n.ts:81
 msgid "Grid: lines drawn in a thumbnail"
 msgstr ""
 
-#: src/ui/i18n.ts:74
+#: src/ui/i18n.ts:82
 msgid "Grid: characters drawn in a thumbnail"
 msgstr ""
 
-#: src/ui/i18n.ts:76
+#: src/ui/i18n.ts:84
 #. The text under each thumbnail: the note title, then the date and the notebook name.
 msgid "Grid: font size of the note title (px)"
 msgstr ""
 
-#: src/ui/i18n.ts:77
+#: src/ui/i18n.ts:85
 msgid "Grid: font size of the date and notebook (px)"
 msgstr ""
 
-#: src/ui/i18n.ts:78
+#: src/ui/i18n.ts:86
 msgid "Grid: strength of the date and notebook (%)"
 msgstr ""
 
-#: src/ui/i18n.ts:79
+#: src/ui/i18n.ts:87
 msgid "Grid: line spacing of the text under the thumbnail (%)"
 msgstr ""
 
-#: src/ui/i18n.ts:80
+#: src/ui/i18n.ts:88
 msgid "Grid: padding around the text under the thumbnail (px)"
 msgstr ""
 
-#: src/ui/i18n.ts:83
+#: src/ui/i18n.ts:91
 msgid "The most notes shown in the panel's list and in the grid."
 msgstr ""
 
-#: src/ui/i18n.ts:84
+#: src/ui/i18n.ts:92
 msgid "Either way, no more notes than the maximum number are shown."
 msgstr ""
 
-#: src/ui/i18n.ts:85
+#: src/ui/i18n.ts:93
 msgid "Used when notes updated within a number of days are shown: the notes updated in the last N × 24 hours."
 msgstr ""
 
-#: src/ui/i18n.ts:86
+#: src/ui/i18n.ts:94
 msgid "Dates and times follow the formats set in the General section of Joplin's options."
 msgstr ""
 
-#: src/ui/i18n.ts:87
+#: src/ui/i18n.ts:95
 msgid "Show to-dos in the list and in the grid, both open and completed ones."
 msgstr ""
 
-#: src/ui/i18n.ts:88
+#: src/ui/i18n.ts:96
 msgid "The narrowest a card can be. As many columns as fit at this width are shown, and the remaining width is shared by the cards. A smaller value gives more columns."
 msgstr ""
 
-#: src/ui/i18n.ts:89
+#: src/ui/i18n.ts:97
 msgid "The gap between the cards."
 msgstr ""
 
-#: src/ui/i18n.ts:90
+#: src/ui/i18n.ts:98
 msgid "The height of the thumbnail frame. What does not fit is cut off at the bottom."
 msgstr ""
 
-#: src/ui/i18n.ts:91
-msgid "How much the note is shrunk after it is drawn. The note is drawn at the card width divided by this scale. A larger value shows the content larger in the same frame, with fewer characters per line."
-msgstr ""
-
-#: src/ui/i18n.ts:92
-msgid "The space inside the thumbnail above and below the note, before it is shrunk."
-msgstr ""
-
-#: src/ui/i18n.ts:93
-msgid "The space inside the thumbnail on the left and right of the note, before it is shrunk."
-msgstr ""
-
-#: src/ui/i18n.ts:94
-msgid "The most lines from the start of the note drawn in a thumbnail (Markdown notes). More lines take longer to draw."
-msgstr ""
-
-#: src/ui/i18n.ts:95
-msgid "The most characters from the start of the note drawn in a thumbnail. HTML notes get up to twice as many. More characters take longer to draw."
-msgstr ""
-
-#: src/ui/i18n.ts:96
-msgid "The size of the note title under the thumbnail."
-msgstr ""
-
-#: src/ui/i18n.ts:97
-msgid "The size of the date and the notebook name under the thumbnail."
-msgstr ""
-
-#: src/ui/i18n.ts:98
-msgid "100 is as strong as the note title. A smaller value is fainter."
-msgstr ""
-
 #: src/ui/i18n.ts:99
-msgid "The height of each line (CSS line-height), relative to the font size. The font size does not change: a larger value adds space between the lines."
+msgid "How much the note is shrunk after it is drawn. The note is drawn at the card width divided by this scale. A larger value shows the content larger in the same frame, with fewer characters per line."
 msgstr ""
