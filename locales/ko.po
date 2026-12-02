@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: recently-updated-notes\n"
+"Report-Msgid-Bugs-To: https://github.com/akiratamcat/joplin-plugin-recently-updated-notes/issues\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/ui/i18n.ts:35
+#. Command (menu item, toolbar button): shows the notes as cards with thumbnails in the editor area.
+msgid "Show recently updated notes as a grid"
+msgstr ""
+
+#: src/ui/i18n.ts:37
+#. Command (menu item): shows or hides the panel with the list of notes.
+msgid "Toggle the recently updated notes panel"
+msgstr ""
+
+#: src/ui/i18n.ts:38
+msgid "Refresh"
+msgstr ""
+
+#: src/ui/i18n.ts:39
+msgid "Close"
+msgstr ""
