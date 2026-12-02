@@ -2,3 +2,6 @@ dist/
 node_modules/
 publish/
 evidence/
+
+# VS Code workspace file (personal)
+*.code-workspace
