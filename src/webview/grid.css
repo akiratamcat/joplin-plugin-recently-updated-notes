@@ -1,0 +1,117 @@
+/* Prototype v0.1.0: grid view (P6: shrinking and the number of columns). */
+
+html, body {
+	height: 100%;
+}
+
+body {
+	overflow: auto;
+}
+
+.proto-grid-root {
+	padding: 8px 12px 16px;
+	box-sizing: border-box;
+	font-family: var(--joplin-font-family);
+	font-size: var(--joplin-font-size);
+	color: var(--joplin-color);
+	background-color: var(--joplin-background-color);
+	min-height: 100%;
+}
+
+.proto-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+
+.proto-toolbar button {
+	font: inherit;
+	padding: 3px 10px;
+	cursor: pointer;
+}
+
+.proto-info {
+	font-size: 0.85em;
+	opacity: 0.85;
+	margin: 0 0 10px;
+	line-height: 1.5;
+	word-break: break-all;
+}
+
+.proto-error {
+	color: #c62828;
+}
+
+/* The number of columns follows the width (requirements F-8). */
+.proto-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 12px;
+}
+
+.proto-card {
+	border: 1px solid var(--joplin-divider-color, rgba(128, 128, 128, 0.4));
+	border-radius: 6px;
+	overflow: hidden;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--joplin-background-color);
+}
+
+.proto-card:hover {
+	border-color: var(--joplin-color-faded, #888);
+}
+
+/* The note shown now: a thick frame in the text color (dark in the light
+   theme, light in the dark theme). */
+.proto-card.-current {
+	border: 3px solid var(--joplin-color);
+}
+
+/* The thumbnail: the rendered note at 40 % of its size, cut at the bottom. */
+.proto-thumb {
+	position: relative;
+	height: 180px;
+	overflow: hidden;
+	background-color: var(--joplin-background-color);
+	border-bottom: 1px solid var(--joplin-divider-color, rgba(128, 128, 128, 0.3));
+}
+
+.proto-thumb-inner {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 250%;
+	padding: 16px 20px;
+	box-sizing: border-box;
+	transform: scale(0.4);
+	transform-origin: top left;
+	/* Only for looking: links and checkboxes cannot be used (F-8). */
+	pointer-events: none;
+	user-select: none;
+}
+
+.proto-thumb-inner #rendered-md {
+	margin: 0;
+}
+
+.proto-caption {
+	padding: 6px 8px 8px;
+}
+
+.proto-title {
+	font-weight: bold;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.proto-meta {
+	font-size: 0.85em;
+	opacity: 0.75;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

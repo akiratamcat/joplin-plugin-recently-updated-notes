@@ -1,0 +1,79 @@
+/* Prototype v0.1.0: list panel. */
+
+/* Joplin's panel page hides overflow: the panel scrolls by itself. */
+.proto-panel {
+	height: 100vh;
+	overflow-y: auto;
+	box-sizing: border-box;
+	padding: 8px 10px;
+	font-family: var(--joplin-font-family);
+	font-size: var(--joplin-font-size);
+	color: var(--joplin-color);
+	background-color: var(--joplin-background-color);
+}
+
+.proto-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+.proto-header button {
+	font: inherit;
+	padding: 2px 8px;
+	cursor: pointer;
+}
+
+.proto-list,
+.proto-events ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* A light grey line between rows, a darker one where the date changes. */
+.proto-row {
+	padding: 5px 6px;
+	cursor: pointer;
+	border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.proto-row.-day-end {
+	border-bottom: 2px solid rgba(128, 128, 128, 0.65);
+}
+
+.proto-row:hover {
+	background-color: var(--joplin-background-color-hover3, rgba(128, 128, 128, 0.15));
+}
+
+.proto-row.-current {
+	background-color: var(--joplin-selected-color, rgba(42, 122, 226, 0.25));
+}
+
+.proto-title {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.proto-meta {
+	font-size: 0.85em;
+	opacity: 0.75;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.proto-events {
+	margin-top: 12px;
+	padding-top: 8px;
+	border-top: 1px solid var(--joplin-divider-color, rgba(128, 128, 128, 0.4));
+}
+
+.proto-events li {
+	font-size: 0.8em;
+	opacity: 0.85;
+	word-break: break-all;
+}
