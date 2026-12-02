@@ -4,7 +4,8 @@ import { escapeHtml, log, timeLabel } from './log';
 import { DateTimeFormat } from './dateFormat';
 import { displayTitle, fetchFolderTitles, fetchRecentNotes, formatNoteTime, joplinDateTimeFormat, RecentNote, selectedNoteId } from './notes';
 import { PluginAsset, renderThumbnails, RenderMode, setExcerptLimits } from './render';
-import { GRID_SETTING_KEYS, gridSettings, gridStyle, LIST_SETTING_KEYS, listFilter } from './settings';
+import { GRID_KEYS, LIST_KEYS, readListFilter, readSettings } from '../settings';
+import { gridStyle } from '../settingsSpec';
 
 // Prototype v0.1.0: the grid of thumbnails in the main window's editor area
 // (requirements F-8, F-9; checks P1-P4 and P6 in docs/03_test/prototype.md).
@@ -125,8 +126,8 @@ export async function registerGridView(): Promise<GridView> {
 		try {
 			await drawLoading();
 			const t0 = Date.now();
-			const filter = await listFilter();
-			const [{ notes, more }, folders, dateFormat, settings] = await Promise.all([fetchRecentNotes(filter.limit, true, filter.sinceMs), fetchFolderTitles(), joplinDateTimeFormat(), gridSettings()]);
+			const filter = await readListFilter();
+			const [{ notes, more }, folders, dateFormat, settings] = await Promise.all([fetchRecentNotes(filter.limit, true, filter.sinceMs, filter.showTodos), fetchFolderTitles(), joplinDateTimeFormat(), readSettings().then(s => s.grid)]);
 			const fetchMs = Date.now() - t0;
 			setExcerptLimits(settings.gridExcerptLines, settings.gridExcerptChars);
 			const thumbnails = await renderThumbnails(notes, mode);
@@ -309,7 +310,7 @@ export async function registerGridView(): Promise<GridView> {
 
 	// v0.1.4: draw again when a grid setting changes while the grid is shown.
 	await joplin.settings.onChange(async event => {
-		if (!event.keys.some(key => LIST_SETTING_KEYS.includes(key) || GRID_SETTING_KEYS.includes(key))) return;
+		if (!event.keys.some(key => LIST_KEYS.includes(key) || GRID_KEYS.includes(key))) return;
 		log('grid', `settings changed: ${event.keys.join(', ')}`);
 		if (gridOnNote && await isVisible()) await render();
 	});

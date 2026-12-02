@@ -3,14 +3,15 @@ import { MenuItemLocation, ToastType } from 'api/types';
 import { registerGridView } from './prototype/grid';
 import { log, statusText } from './prototype/log';
 import { registerListPanel } from './prototype/panel';
-import { registerSettings } from './prototype/settings';
+import { loadStrings, registerSettings } from './settings';
 import { createTestNotes } from './prototype/testNotes';
 
 // Prototype v0.1.0: commands for the checks in docs/03_test/prototype.md.
 
 joplin.plugins.register({
 	onStart: async function() {
-		await registerSettings();
+		const strings = await loadStrings();
+		await registerSettings(strings);
 		const panel = await registerListPanel();
 		const grid = await registerGridView();
 

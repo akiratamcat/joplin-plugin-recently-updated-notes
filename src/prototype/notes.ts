@@ -29,7 +29,7 @@ export interface RecentNotes {
 // the work depends only on the number of matching notes. `limit` is always
 // applied as the upper bound. One more note than `limit` is looked for, to
 // tell whether the list was cut.
-export async function fetchRecentNotes(limit: number, withBody: boolean, sinceMs: number | null = null): Promise<RecentNotes> {
+export async function fetchRecentNotes(limit: number, withBody: boolean, sinceMs: number | null = null, showTodos = true): Promise<RecentNotes> {
 	const fields = ['id', 'title', 'parent_id', 'user_updated_time', 'is_todo', 'is_conflict', 'encryption_applied', 'deleted_time', 'markup_language'];
 	if (withBody) fields.push('body');
 	const result: RecentNote[] = [];
@@ -48,6 +48,7 @@ export async function fetchRecentNotes(limit: number, withBody: boolean, sinceMs
 				break;
 			}
 			if (note.is_conflict || note.encryption_applied || note.deleted_time) continue;
+			if (!showTodos && note.is_todo) continue;
 			result.push(note);
 			if (result.length > limit) break;
 		}

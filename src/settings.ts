@@ -1,0 +1,110 @@
+import joplin from 'api';
+import { SettingItemType } from 'api/types';
+import {
+	DATE_DISPLAY_DEFAULT, DATE_DISPLAY_KEY, FILTER_DAYS, FILTER_MODE_DEFAULT, FILTER_MODE_KEY, GRID_KEYS, GRID_SPECS,
+	IntSpec, LIST_KEYS, ListFilter, listFilterFrom, MAX_NOTES, SECTION, Settings, settingsFrom, SHOW_TODOS_DEFAULT, SHOW_TODOS_KEY,
+} from './settingsSpec';
+import { Strings, stringsFor, ValueUnit } from './ui/i18n';
+
+// Registers and reads the plugin's settings (design section 3) in Joplin's
+// options: the basic settings, and the look of the grid under "Show Advanced
+// Settings". Each description ends with the default value (U-22).
+
+export { GRID_KEYS, LIST_KEYS };
+
+// A description followed by its default. No space after a full-width period
+// (Japanese, Chinese).
+function withDefault(description: string, defaultText: string): string {
+	return /[。．]$/.test(description) ? `${description}${defaultText}` : `${description} ${defaultText}`;
+}
+
+function intItem(spec: IntSpec, strings: Strings, unit: ValueUnit, advanced: boolean) {
+	return {
+		value: spec.value,
+		type: SettingItemType.Int,
+		section: SECTION,
+		public: true,
+		advanced,
+		label: strings.settingLabel[spec.key],
+		description: withDefault(strings.settingDescription[spec.key], strings.defaultNumber(unit, spec.value, spec.minimum, spec.maximum)),
+		minimum: spec.minimum,
+		maximum: spec.maximum,
+		step: spec.step,
+	};
+}
+
+export async function registerSettings(strings: Strings) {
+	await joplin.settings.registerSection(SECTION, {
+		label: strings.pluginName,
+		iconName: 'fas fa-history',
+		description: strings.settingsSectionDescription,
+	});
+	const filterChoices = { count: strings.filterModeCount, days: strings.filterModeDays };
+	const dateChoices = { relative: strings.dateDisplayRelative, absolute: strings.dateDisplayAbsolute };
+	const items: Record<string, any> = {
+		[MAX_NOTES.key]: intItem(MAX_NOTES, strings, 'notes', false),
+		[FILTER_MODE_KEY]: {
+			value: FILTER_MODE_DEFAULT,
+			type: SettingItemType.String,
+			isEnum: true,
+			options: filterChoices,
+			section: SECTION,
+			public: true,
+			advanced: false,
+			label: strings.settingLabel[FILTER_MODE_KEY],
+			description: withDefault(strings.settingDescription[FILTER_MODE_KEY], strings.defaultChoice(filterChoices[FILTER_MODE_DEFAULT])),
+		},
+		[FILTER_DAYS.key]: intItem(FILTER_DAYS, strings, 'days', false),
+		[DATE_DISPLAY_KEY]: {
+			value: DATE_DISPLAY_DEFAULT,
+			type: SettingItemType.String,
+			isEnum: true,
+			options: dateChoices,
+			section: SECTION,
+			public: true,
+			advanced: false,
+			label: strings.settingLabel[DATE_DISPLAY_KEY],
+			description: withDefault(strings.settingDescription[DATE_DISPLAY_KEY], strings.defaultChoice(dateChoices[DATE_DISPLAY_DEFAULT])),
+		},
+		[SHOW_TODOS_KEY]: {
+			value: SHOW_TODOS_DEFAULT,
+			type: SettingItemType.Bool,
+			section: SECTION,
+			public: true,
+			advanced: false,
+			label: strings.settingLabel[SHOW_TODOS_KEY],
+			description: withDefault(strings.settingDescription[SHOW_TODOS_KEY], strings.defaultChoice(strings.on)),
+		},
+	};
+	for (const spec of GRID_SPECS) {
+		items[spec.key] = intItem(spec, strings, spec.unit, true);
+	}
+	await joplin.settings.registerSettings(items);
+}
+
+const ALL_KEYS = [...LIST_KEYS, ...GRID_KEYS];
+
+export async function readSettings(): Promise<Settings> {
+	let raw: Record<string, unknown> = {};
+	try {
+		raw = await joplin.settings.values(ALL_KEYS);
+	} catch (error) {
+		// Use the defaults.
+	}
+	return settingsFrom(raw);
+}
+
+export async function readListFilter(): Promise<ListFilter> {
+	return listFilterFrom(await readSettings(), Date.now());
+}
+
+// The UI strings for Joplin's current language (its `locale` setting).
+export async function loadStrings(): Promise<Strings> {
+	let locale = '';
+	try {
+		locale = String(await joplin.settings.globalValue('locale') || '');
+	} catch (error) {
+		// English.
+	}
+	return stringsFor(locale);
+}

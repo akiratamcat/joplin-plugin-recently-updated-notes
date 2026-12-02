@@ -10,6 +10,8 @@
 import catalogs from '../i18n/catalog/catalogs.json';
 import { Catalog, resolveLocale, Translator } from '../i18n/gettext';
 
+export type ValueUnit = 'px' | 'percent' | 'lines' | 'chars' | 'notes' | 'days';
+
 export interface Strings {
 	// Locale of the translation, e.g. "en", "ja", "pt_BR".
 	locale: string;
@@ -20,12 +22,25 @@ export interface Strings {
 	togglePanelCommand: string;
 	refresh: string;
 	close: string;
+	// Settings (design section 3).
+	settingsSectionDescription: string;
+	// Label and description (without the default) of each setting, by key.
+	settingLabel: Record<string, string>;
+	settingDescription: Record<string, string>;
+	filterModeCount: string;
+	filterModeDays: string;
+	dateDisplayRelative: string;
+	dateDisplayAbsolute: string;
+	on: string;
+	defaultNumber: (unit: ValueUnit, value: number, min: number, max: number) => string;
+	defaultChoice: (choice: string) => string;
 }
 
 export function stringsFor(joplinLocale: string | null | undefined): Strings {
 	const locale = resolveLocale(joplinLocale || '');
 	const t = new Translator(locale, (catalogs as Record<string, Catalog>)[locale] || null);
 	const numberLocale = locale === 'en' ? undefined : locale.replace('_', '-');
+	const number = (n: number) => n.toLocaleString(numberLocale || 'en');
 	return {
 		locale,
 		numberLocale,
@@ -37,6 +52,81 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 		togglePanelCommand: t._('Toggle the recently updated notes panel'),
 		refresh: t._('Refresh'),
 		close: t._('Close'),
+
+		// TRANSLATORS: Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
+		settingsSectionDescription: t._('The settings for the look of the grid are under "Show Advanced Settings".'),
+		settingLabel: {
+			maxNotes: t._('Maximum number of notes'),
+			// TRANSLATORS: Setting: how the notes to show are chosen (the newest ones, or the ones updated within some days).
+			filterMode: t._('Notes to show'),
+			filterDays: t._('Number of days'),
+			// TRANSLATORS: Setting: show dates as "5 minutes ago" or as a date and time.
+			dateDisplay: t._('Date display'),
+			showTodos: t._('Show to-dos'),
+			// TRANSLATORS: The grid settings start with "Grid:" so that they are easy to find among the advanced settings.
+			gridCardMinWidth: t._('Grid: minimum card width (px)'),
+			gridGap: t._('Grid: space between cards (px)'),
+			gridThumbHeight: t._('Grid: thumbnail height (px)'),
+			gridThumbScale: t._('Grid: thumbnail scale (%)'),
+			gridThumbPaddingY: t._('Grid: thumbnail padding at the top and bottom (px)'),
+			gridThumbPaddingX: t._('Grid: thumbnail padding on the left and right (px)'),
+			gridExcerptLines: t._('Grid: lines drawn in a thumbnail'),
+			gridExcerptChars: t._('Grid: characters drawn in a thumbnail'),
+			// TRANSLATORS: The text under each thumbnail: the note title, then the date and the notebook name.
+			gridTitleFontSizePx: t._('Grid: font size of the note title (px)'),
+			gridMetaFontSizePx: t._('Grid: font size of the date and notebook (px)'),
+			gridMetaOpacity: t._('Grid: strength of the date and notebook (%)'),
+			gridCaptionLineHeight: t._('Grid: line spacing of the text under the thumbnail (%)'),
+			gridCaptionPadding: t._('Grid: padding around the text under the thumbnail (px)'),
+		},
+		settingDescription: {
+			maxNotes: t._('The most notes shown in the panel\'s list and in the grid.'),
+			filterMode: t._('Either way, no more notes than the maximum number are shown.'),
+			filterDays: t._('Used when notes updated within a number of days are shown: the notes updated in the last N × 24 hours.'),
+			dateDisplay: t._('Dates and times follow the formats set in the General section of Joplin\'s options.'),
+			showTodos: t._('Show to-dos in the list and in the grid, both open and completed ones.'),
+			gridCardMinWidth: t._('The narrowest a card can be. As many columns as fit at this width are shown, and the remaining width is shared by the cards. A smaller value gives more columns.'),
+			gridGap: t._('The gap between the cards.'),
+			gridThumbHeight: t._('The height of the thumbnail frame. What does not fit is cut off at the bottom.'),
+			gridThumbScale: t._('How much the note is shrunk after it is drawn. The note is drawn at the card width divided by this scale. A larger value shows the content larger in the same frame, with fewer characters per line.'),
+			gridThumbPaddingY: t._('The space inside the thumbnail above and below the note, before it is shrunk.'),
+			gridThumbPaddingX: t._('The space inside the thumbnail on the left and right of the note, before it is shrunk.'),
+			gridExcerptLines: t._('The most lines from the start of the note drawn in a thumbnail (Markdown notes). More lines take longer to draw.'),
+			gridExcerptChars: t._('The most characters from the start of the note drawn in a thumbnail. HTML notes get up to twice as many. More characters take longer to draw.'),
+			gridTitleFontSizePx: t._('The size of the note title under the thumbnail.'),
+			gridMetaFontSizePx: t._('The size of the date and the notebook name under the thumbnail.'),
+			gridMetaOpacity: t._('100 is as strong as the note title. A smaller value is fainter.'),
+			gridCaptionLineHeight: t._('The height of each line (CSS line-height), relative to the font size. The font size does not change: a larger value adds space between the lines.'),
+			gridCaptionPadding: t._('The space around the note title, the date and the notebook name.'),
+		},
+		// TRANSLATORS: Choice of the setting "Notes to show".
+		filterModeCount: t._('The newest notes, up to the maximum number'),
+		// TRANSLATORS: Choice of the setting "Notes to show".
+		filterModeDays: t._('Notes updated within the number of days (up to the maximum number)'),
+		// TRANSLATORS: Choice of the setting "Date display", e.g. "5 minutes ago".
+		dateDisplayRelative: t._('Relative (5 minutes ago)'),
+		// TRANSLATORS: Choice of the setting "Date display".
+		dateDisplayAbsolute: t._('Date and time'),
+		// TRANSLATORS: The default of an on/off setting (checked).
+		on: t._('On'),
+		defaultNumber: (unit, value, min, max) => {
+			const v = { value: number(value), min: number(min), max: number(max) };
+			switch (unit) {
+			// TRANSLATORS: End of a setting's description. {value}, {min} and {max} are numbers.
+			case 'px': return t._('Default: {value} px (from {min} to {max}).', v);
+			// TRANSLATORS: End of a setting's description. {value}, {min} and {max} are numbers.
+			case 'percent': return t._('Default: {value}% (from {min} to {max}).', v);
+			// TRANSLATORS: End of a setting's description. {value}, {min} and {max} are numbers.
+			case 'lines': return t._('Default: {value} lines (from {min} to {max}).', v);
+			// TRANSLATORS: End of a setting's description. {value}, {min} and {max} are numbers.
+			case 'chars': return t._('Default: {value} characters (from {min} to {max}).', v);
+			// TRANSLATORS: End of a setting's description. {value}, {min} and {max} are numbers.
+			case 'notes': return t._('Default: {value} notes (from {min} to {max}).', v);
+			// TRANSLATORS: End of a setting's description. {value}, {min} and {max} are numbers.
+			default: return t._('Default: {value} days (from {min} to {max}).', v);
+			}
+		},
+		// TRANSLATORS: End of a setting's description. {choice} is the default choice or "On".
+		defaultChoice: choice => t._('Default: {choice}.', { choice }),
 	};
 }
-

@@ -1,6 +1,6 @@
 import joplin from 'api';
 import { escapeHtml, log, recentEntries, timeLabel } from './log';
-import { LIST_SETTING_KEYS, listFilter } from './settings';
+import { LIST_KEYS, readListFilter } from '../settings';
 import { displayTitle, fetchFolderTitles, fetchRecentNotes, formatNoteTime, joplinDateTimeFormat, selectedNoteId } from './notes';
 
 // Prototype v0.1.0: the list in a panel (requirements F-1 to F-6; check P5 in
@@ -40,8 +40,8 @@ export async function registerListPanel(): Promise<ListPanel> {
 
 	const draw = async () => {
 		const t0 = Date.now();
-		const filter = await listFilter();
-		const [{ notes, more }, folders, current, dateFormat] = await Promise.all([fetchRecentNotes(filter.limit, false, filter.sinceMs), fetchFolderTitles(), selectedNoteId(), joplinDateTimeFormat()]);
+		const filter = await readListFilter();
+		const [{ notes, more }, folders, current, dateFormat] = await Promise.all([fetchRecentNotes(filter.limit, false, filter.sinceMs, filter.showTodos), fetchFolderTitles(), selectedNoteId(), joplinDateTimeFormat()]);
 		filterDays = filter.days;
 		lastDrawMs = Date.now() - t0;
 		const dayOf = (ms: number) => new Date(ms).toDateString();
@@ -117,7 +117,7 @@ export async function registerListPanel(): Promise<ListPanel> {
 	});
 
 	await joplin.settings.onChange(async event => {
-		if (!event.keys.some(key => LIST_SETTING_KEYS.includes(key))) return;
+		if (!event.keys.some(key => LIST_KEYS.includes(key))) return;
 		log('panel', `list settings changed: ${event.keys.join(', ')}`);
 		scheduleRefresh();
 	});

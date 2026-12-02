@@ -1,0 +1,131 @@
+// The plugin's settings (design section 3): keys, defaults, ranges, and the
+// pure parts of reading them (range limits, the list filter, the grid's CSS
+// variables). This file does not use the Joplin API, so that it can be tested
+// with jest; src/settings.ts registers and reads the settings.
+// The keys are the same as in the prototype (v0.1.4 to v0.1.8), so values
+// changed while trying the prototype are kept.
+
+export const SECTION = 'recentNotes';
+
+export interface IntSpec {
+	key: string;
+	value: number;
+	minimum: number;
+	maximum: number;
+	step: number;
+}
+
+// Basic settings (requirements F-7, defaults U-8).
+export const MAX_NOTES: IntSpec = { key: 'maxNotes', value: 20, minimum: 5, maximum: 50, step: 1 };
+export const FILTER_MODE_KEY = 'filterMode';
+export const FILTER_DAYS: IntSpec = { key: 'filterDays', value: 7, minimum: 1, maximum: 365, step: 1 };
+export const DATE_DISPLAY_KEY = 'dateDisplay';
+export const SHOW_TODOS_KEY = 'showTodos';
+
+export type FilterMode = 'count' | 'days';
+export type DateDisplay = 'relative' | 'absolute';
+
+export const FILTER_MODE_DEFAULT: FilterMode = 'count';
+export const DATE_DISPLAY_DEFAULT: DateDisplay = 'relative';
+export const SHOW_TODOS_DEFAULT = true;
+
+// Advanced settings: the look of the grid (U-22). Defaults as tuned by the
+// user in the prototype (requirements F-7, 2026-12-02).
+export type GridUnit = 'px' | 'percent' | 'lines' | 'chars';
+
+export interface GridSpec extends IntSpec {
+	unit: GridUnit;
+}
+
+export const GRID_SPECS: GridSpec[] = [
+	{ key: 'gridCardMinWidth', unit: 'px', value: 300, minimum: 100, maximum: 800, step: 10 },
+	{ key: 'gridGap', unit: 'px', value: 12, minimum: 0, maximum: 64, step: 1 },
+	{ key: 'gridThumbHeight', unit: 'px', value: 240, minimum: 40, maximum: 800, step: 10 },
+	{ key: 'gridThumbScale', unit: 'percent', value: 70, minimum: 10, maximum: 100, step: 5 },
+	{ key: 'gridThumbPaddingY', unit: 'px', value: 12, minimum: 0, maximum: 100, step: 1 },
+	{ key: 'gridThumbPaddingX', unit: 'px', value: 16, minimum: 0, maximum: 100, step: 1 },
+	{ key: 'gridExcerptLines', unit: 'lines', value: 40, minimum: 5, maximum: 500, step: 5 },
+	{ key: 'gridExcerptChars', unit: 'chars', value: 3000, minimum: 500, maximum: 50000, step: 500 },
+	{ key: 'gridTitleFontSizePx', unit: 'px', value: 14, minimum: 8, maximum: 48, step: 1 },
+	{ key: 'gridMetaFontSizePx', unit: 'px', value: 13, minimum: 8, maximum: 48, step: 1 },
+	{ key: 'gridMetaOpacity', unit: 'percent', value: 85, minimum: 20, maximum: 100, step: 5 },
+	{ key: 'gridCaptionLineHeight', unit: 'percent', value: 160, minimum: 100, maximum: 300, step: 5 },
+	{ key: 'gridCaptionPadding', unit: 'px', value: 8, minimum: 0, maximum: 40, step: 1 },
+];
+
+export const GRID_KEYS = GRID_SPECS.map(s => s.key);
+// Settings that change which notes are listed or how they are shown.
+export const LIST_KEYS = [MAX_NOTES.key, FILTER_MODE_KEY, FILTER_DAYS.key, DATE_DISPLAY_KEY, SHOW_TODOS_KEY];
+// Grid settings that change the thumbnails' content (the rest only change CSS).
+export const EXCERPT_KEYS = ['gridExcerptLines', 'gridExcerptChars'];
+
+export type GridValues = Record<string, number>;
+
+export interface Settings {
+	maxNotes: number;
+	filterMode: FilterMode;
+	filterDays: number;
+	dateDisplay: DateDisplay;
+	showTodos: boolean;
+	grid: GridValues;
+}
+
+// A value out of range (or not a number) becomes the nearest limit (or the default).
+export function clampInt(spec: IntSpec, value: unknown): number {
+	const n = typeof value === 'number' ? value : Number(value);
+	if (value === null || value === undefined || value === '' || !isFinite(n)) return spec.value;
+	return Math.min(spec.maximum, Math.max(spec.minimum, Math.round(n)));
+}
+
+// The settings from raw values (as read from Joplin; missing ones use the defaults).
+export function settingsFrom(raw: Record<string, unknown>): Settings {
+	const grid: GridValues = {};
+	for (const spec of GRID_SPECS) grid[spec.key] = clampInt(spec, raw[spec.key]);
+	return {
+		maxNotes: clampInt(MAX_NOTES, raw[MAX_NOTES.key]),
+		filterMode: raw[FILTER_MODE_KEY] === 'days' ? 'days' : raw[FILTER_MODE_KEY] === 'count' ? 'count' : FILTER_MODE_DEFAULT,
+		filterDays: clampInt(FILTER_DAYS, raw[FILTER_DAYS.key]),
+		dateDisplay: raw[DATE_DISPLAY_KEY] === 'absolute' ? 'absolute' : raw[DATE_DISPLAY_KEY] === 'relative' ? 'relative' : DATE_DISPLAY_DEFAULT,
+		showTodos: typeof raw[SHOW_TODOS_KEY] === 'boolean' ? raw[SHOW_TODOS_KEY] as boolean : SHOW_TODOS_DEFAULT,
+		grid,
+	};
+}
+
+export interface ListFilter {
+	limit: number;
+	// The number of days, or null for "the newest notes".
+	days: number | null;
+	// The oldest user_updated_time to show, or null.
+	sinceMs: number | null;
+	showTodos: boolean;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Which notes to list (requirements F-1, F-2, U-23). "Within N days" is the
+// last N x 24 hours from `now`.
+export function listFilterFrom(settings: Settings, now: number): ListFilter {
+	const days = settings.filterMode === 'days' ? settings.filterDays : null;
+	return {
+		limit: settings.maxNotes,
+		days,
+		sinceMs: days === null ? null : now - days * DAY_MS,
+		showTodos: settings.showTodos,
+	};
+}
+
+// CSS custom properties for grid.css, set on the grid's root element.
+export function gridStyle(g: GridValues): string {
+	return [
+		`--card-min-width: ${g.gridCardMinWidth}px`,
+		`--grid-gap: ${g.gridGap}px`,
+		`--thumb-height: ${g.gridThumbHeight}px`,
+		`--thumb-scale: ${g.gridThumbScale / 100}`,
+		`--thumb-padding: ${g.gridThumbPaddingY}px ${g.gridThumbPaddingX}px`,
+		`--title-font-size: ${g.gridTitleFontSizePx}px`,
+		`--meta-font-size: ${g.gridMetaFontSizePx}px`,
+		`--meta-opacity: ${g.gridMetaOpacity / 100}`,
+		`--caption-line-height: ${g.gridCaptionLineHeight / 100}`,
+		`--caption-padding: ${g.gridCaptionPadding}px`,
+	].join('; ');
+}
