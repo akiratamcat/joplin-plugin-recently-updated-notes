@@ -1,6 +1,6 @@
 import joplin from 'api';
 import { escapeHtml, log, recentEntries, timeLabel } from './log';
-import { displayTitle, fetchFolderTitles, fetchRecentNotes, selectedNoteId } from './notes';
+import { displayTitle, fetchFolderTitles, fetchRecentNotes, formatNoteTime, joplinDateTimeFormat, selectedNoteId } from './notes';
 
 // Prototype v0.1.0: the list in a panel (requirements F-1 to F-6; check P5 in
 // docs/03_test/prototype.md). The panel shows which event told the plugin
@@ -36,13 +36,13 @@ export async function registerListPanel(): Promise<ListPanel> {
 
 	const draw = async () => {
 		const t0 = Date.now();
-		const [notes, folders, current] = await Promise.all([fetchRecentNotes(LIST_COUNT, false), fetchFolderTitles(), selectedNoteId()]);
+		const [notes, folders, current, dateFormat] = await Promise.all([fetchRecentNotes(LIST_COUNT, false), fetchFolderTitles(), selectedNoteId(), joplinDateTimeFormat()]);
 		lastDrawMs = Date.now() - t0;
 		const dayOf = (ms: number) => new Date(ms).toDateString();
 		const rows = notes.map((note, i) => `
 			<li class="proto-row${note.id === current ? ' -current' : ''}${i < notes.length - 1 && dayOf(note.user_updated_time) !== dayOf(notes[i + 1].user_updated_time) ? ' -day-end' : ''}" data-note-id="${note.id}">
 				<div class="proto-title">${note.is_todo ? '☐ ' : ''}${escapeHtml(displayTitle(note))}</div>
-				<div class="proto-meta">${escapeHtml(new Date(note.user_updated_time).toLocaleString())} · ${escapeHtml(folders.get(note.parent_id) || '')}</div>
+				<div class="proto-meta">${escapeHtml(formatNoteTime(note.user_updated_time, dateFormat))} · ${escapeHtml(folders.get(note.parent_id) || '')}</div>
 			</li>`).join('');
 		const events = recentEntries('panel', 15).reverse().map(e => `<li>${timeLabel(e.at)} ${escapeHtml(e.text)}</li>`).join('');
 		await joplin.views.panels.setHtml(handle, `

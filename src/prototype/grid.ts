@@ -1,8 +1,10 @@
 import joplin from 'api';
 import { ToastType } from 'api/types';
 import { escapeHtml, log, timeLabel } from './log';
-import { displayTitle, fetchFolderTitles, fetchRecentNotes, RecentNote, selectedNoteId } from './notes';
-import { PluginAsset, renderThumbnails, RenderMode } from './render';
+import { DateTimeFormat } from './dateFormat';
+import { displayTitle, fetchFolderTitles, fetchRecentNotes, formatNoteTime, joplinDateTimeFormat, RecentNote, selectedNoteId } from './notes';
+import { PluginAsset, renderThumbnails, RenderMode, setExcerptLimits } from './render';
+import { GRID_SETTING_KEYS, gridSettings, gridStyle } from './settings';
 
 // Prototype v0.1.0: the grid of thumbnails in the main window's editor area
 // (requirements F-8, F-9; checks P1-P4 and P6 in docs/03_test/prototype.md).
@@ -124,11 +126,12 @@ export async function registerGridView(): Promise<GridView> {
 		try {
 			await drawLoading();
 			const t0 = Date.now();
-			const [notes, folders] = await Promise.all([fetchRecentNotes(GRID_NOTE_COUNT, true), fetchFolderTitles()]);
+			const [notes, folders, dateFormat, settings] = await Promise.all([fetchRecentNotes(GRID_NOTE_COUNT, true), fetchFolderTitles(), joplinDateTimeFormat(), gridSettings()]);
 			const fetchMs = Date.now() - t0;
+			setExcerptLimits(settings.gridExcerptLines, settings.gridExcerptChars);
 			const thumbnails = await renderThumbnails(notes, mode);
 			const current = await selectedNoteId();
-			const html = gridHtml(notes, folders, thumbnails.html, thumbnails.cssStrings, thumbnails.pluginAssets, current);
+			const html = gridHtml(notes, folders, dateFormat, thumbnails.html, thumbnails.cssStrings, thumbnails.pluginAssets, current);
 			const timing = `取得 ${fetchMs} ms / 描画 ${thumbnails.renderMs} ms（renderMarkup ${thumbnails.calls} 回）`;
 			const assetNames = thumbnails.pluginAssets.map(a => `${a.name} (${a.mime}${a.pathIsAbsolute ? ', absolute' : ''})`);
 			const info = `
@@ -139,7 +142,7 @@ export async function registerGridView(): Promise<GridView> {
 					${thumbnails.errors.length ? `<div class="proto-error">描画のエラー：${escapeHtml(thumbnails.errors.join(' | '))}</div>` : ''}
 				</div>`;
 			const t1 = Date.now();
-			await setHtml(`<div class="proto-grid-root" data-sent-at="${Date.now()}">${toolbar(false)}${info}${html}</div>`);
+			await setHtml(`<div class="proto-grid-root" style="${escapeHtml(gridStyle(settings))}" data-sent-at="${Date.now()}">${toolbar(false)}${info}${html}</div>`);
 			const setHtmlMs = Date.now() - t1;
 			lastRender = { mode, loadAssets, notes: notes.length, fetchMs, renderMs: thumbnails.renderMs, setHtmlMs, calls: thumbnails.calls, assets: thumbnails.pluginAssets.map(a => a.name), errors: thumbnails.errors.length };
 			log('grid', `drawn: ${notes.length} notes, fetch ${fetchMs} ms, render ${thumbnails.renderMs} ms (${mode}), setHtml ${setHtmlMs} ms, assets ${loadAssets ? 'loaded' : 'not loaded'}`);
@@ -151,7 +154,7 @@ export async function registerGridView(): Promise<GridView> {
 		}
 	};
 
-	const gridHtml = (notes: RecentNote[], folders: Map<string, string>, thumbs: Map<string, string>, cssStrings: string[], assets: PluginAsset[], current: string | null) => {
+	const gridHtml = (notes: RecentNote[], folders: Map<string, string>, dateFormat: DateTimeFormat, thumbs: Map<string, string>, cssStrings: string[], assets: PluginAsset[], current: string | null) => {
 		const cards = notes.map(note => {
 			const thumb = thumbs.has(note.id) ? thumbs.get(note.id) : '<p class="proto-error">描画できませんでした</p>';
 			const folder = folders.get(note.parent_id) || '';
@@ -160,7 +163,7 @@ export async function registerGridView(): Promise<GridView> {
 					<div class="proto-thumb"><div class="proto-thumb-inner">${thumb}</div></div>
 					<div class="proto-caption">
 						<div class="proto-title">${note.is_todo ? '☐ ' : ''}${escapeHtml(displayTitle(note))}</div>
-						<div class="proto-meta">${escapeHtml(new Date(note.user_updated_time).toLocaleString())}</div>
+						<div class="proto-meta">${escapeHtml(formatNoteTime(note.user_updated_time, dateFormat))}</div>
 						<div class="proto-meta">${escapeHtml(folder)}</div>
 					</div>
 				</div>`;
@@ -301,6 +304,13 @@ export async function registerGridView(): Promise<GridView> {
 			if (previous !== null && previous !== noteId) void handleNoteChange(noteId);
 			return !!noteId;
 		},
+	});
+
+	// v0.1.4: draw again when a grid setting changes while the grid is shown.
+	await joplin.settings.onChange(async event => {
+		if (!event.keys.some(key => GRID_SETTING_KEYS.includes(key))) return;
+		log('grid', `settings changed: ${event.keys.join(', ')}`);
+		if (gridOnNote && await isVisible()) await render();
 	});
 
 	return {

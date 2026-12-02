@@ -27,8 +27,14 @@ export interface RenderedThumbnails {
 }
 
 const MARKDOWN = 1;
-const EXCERPT_MAX_LINES = 40;
-const EXCERPT_MAX_CHARS = 3000;
+// v0.1.4: set from the settings (gridExcerptLines, gridExcerptChars).
+let EXCERPT_MAX_LINES = 40;
+let EXCERPT_MAX_CHARS = 3000;
+
+export function setExcerptLimits(lines: number, chars: number) {
+	EXCERPT_MAX_LINES = lines;
+	EXCERPT_MAX_CHARS = chars;
+}
 const SEPARATOR = 'RUNPROTOTYPESEPARATOR';
 
 // The start of the body. A code block cut in the middle is closed, so that it

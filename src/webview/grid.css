@@ -46,8 +46,10 @@ body {
 /* The number of columns follows the width (requirements F-8). */
 .proto-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-	gap: 12px;
+	/* v0.1.4: sizes come from the settings (CSS custom properties set on
+	   .proto-grid-root); the fallbacks are the defaults. */
+	grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width, 220px), 1fr));
+	gap: var(--grid-gap, 12px);
 }
 
 .proto-card {
@@ -60,8 +62,20 @@ body {
 	background-color: var(--joplin-background-color);
 }
 
+.proto-card {
+	transition: box-shadow 0.12s, transform 0.12s;
+}
+
+/* v0.1.2: a clearer hover: the card rises with a shadow, its frame takes the
+   text color and the caption gets Joplin's hover background. */
 .proto-card:hover {
-	border-color: var(--joplin-color-faded, #888);
+	border-color: var(--joplin-color);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+	transform: translateY(-2px);
+}
+
+.proto-card:hover .proto-caption {
+	background-color: var(--joplin-background-color-hover3, rgba(128, 128, 128, 0.18));
 }
 
 /* The note shown now: a thick frame in the text color (dark in the light
@@ -70,10 +84,13 @@ body {
 	border: 3px solid var(--joplin-color);
 }
 
-/* The thumbnail: the rendered note at 40 % of its size, cut at the bottom. */
+/* The thumbnail: the rendered note shrunk to --thumb-scale of its size, cut
+   at the bottom. The note is laid out at (card width / scale), so a larger
+   scale gives a narrower layout and larger text in the same box.
+   v0.1.2: 0.4 (layout 2.5x the card width) -> 0.5 (2x). */
 .proto-thumb {
 	position: relative;
-	height: 180px;
+	height: var(--thumb-height, 180px);
 	overflow: hidden;
 	background-color: var(--joplin-background-color);
 	border-bottom: 1px solid var(--joplin-divider-color, rgba(128, 128, 128, 0.3));
@@ -83,10 +100,10 @@ body {
 	position: absolute;
 	top: 0;
 	left: 0;
-	width: 250%;
-	padding: 16px 20px;
+	width: calc(100% / var(--thumb-scale, 0.5));
+	padding: var(--thumb-padding, 12px 16px);
 	box-sizing: border-box;
-	transform: scale(0.4);
+	transform: scale(var(--thumb-scale, 0.5));
 	transform-origin: top left;
 	/* Only for looking: links and checkboxes cannot be used (F-8). */
 	pointer-events: none;
@@ -98,10 +115,15 @@ body {
 }
 
 .proto-caption {
-	padding: 6px 8px 8px;
+	padding: var(--caption-padding, 8px);
+	/* v0.1.2: larger than the Joplin font size, which was hard to read.
+	   v0.1.4: the title and the meta lines are sized separately in px
+	   (settings). */
+	line-height: var(--caption-line-height, 1.4);
 }
 
 .proto-title {
+	font-size: var(--title-font-size, 14px);
 	font-weight: bold;
 	white-space: nowrap;
 	overflow: hidden;
@@ -109,8 +131,8 @@ body {
 }
 
 .proto-meta {
-	font-size: 0.85em;
-	opacity: 0.75;
+	font-size: var(--meta-font-size, 13px);
+	opacity: var(--meta-opacity, 0.8);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;

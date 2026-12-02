@@ -1,4 +1,5 @@
 import joplin from 'api';
+import { DateTimeFormat, formatDateTime } from './dateFormat';
 
 // Reads the notes for the list and the grid: newest `user_updated_time`
 // first, without conflicts, notes in the trash and notes that are not
@@ -60,4 +61,23 @@ export async function selectedNoteId(): Promise<string | null> {
 	} catch (error) {
 		return null;
 	}
+}
+
+// v0.1.2: dates follow Joplin's "Date format" and "Time format" settings
+// (requirements F-4), read again for every drawing.
+export async function joplinDateTimeFormat(): Promise<DateTimeFormat> {
+	const read = async (key: string) => {
+		try {
+			const value = await joplin.settings.globalValue(key);
+			return typeof value === 'string' && value ? value : null;
+		} catch (error) {
+			return null;
+		}
+	};
+	const [date, time] = await Promise.all([read('dateFormat'), read('timeFormat')]);
+	return { date, time };
+}
+
+export function formatNoteTime(ms: number, format: DateTimeFormat): string {
+	return formatDateTime(ms, format, undefined);
 }
