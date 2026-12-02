@@ -137,3 +137,10 @@ body {
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
+
+/* v0.1.8: "more notes" message, larger than the info lines (it was too
+   small to read), same size as the card titles. */
+.proto-more {
+	font-size: var(--title-font-size, 14px);
+	margin: 0 0 10px;
+}

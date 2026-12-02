@@ -58,7 +58,7 @@ export async function registerListPanel(): Promise<ListPanel> {
 					<button data-action="refresh">更新</button>
 				</div>
 				<ul class="proto-list">${rows || `<li class="proto-meta">${filter.days !== null ? `${filter.days} 日以内に更新したノートはありません` : 'ノートがありません'}</li>`}</ul>
-					${more ? `<div class="proto-meta proto-more">ほかにも${filter.days !== null ? ` ${filter.days} 日以内に更新した` : ''}ノートがあります（最大表示件数 ${filter.limit} 件で切っています）</div>` : ''}
+					${more ? `<div class="proto-more">ほかにも${filter.days !== null ? ` ${filter.days} 日以内に更新した` : ''}ノートがあります（最大表示件数 ${filter.limit} 件で切っています）</div>` : ''}
 				<div class="proto-events">
 					<div class="proto-meta">取得 ${lastDrawMs} ms · events の定期確認：${escapeHtml(pollingWorks)}</div>
 					<div class="proto-meta">変更を知ったきっかけ（新しい順）</div>

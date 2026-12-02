@@ -136,11 +136,12 @@ export async function registerGridView(): Promise<GridView> {
 			const assetNames = thumbnails.pluginAssets.map(a => `${a.name} (${a.mime}${a.pathIsAbsolute ? ', absolute' : ''})`);
 			const info = `
 				<div class="proto-info">
-					<div>${filter.days !== null ? `${filter.days} 日以内 ` : ''}${notes.length} 件${more ? `（ほかにもあります。最大表示件数 ${filter.limit} 件で切っています）` : ''} / ${escapeHtml(timing)} / 画面への反映 <span id="proto-applied">計測中</span></div>
+					<div>${filter.days !== null ? `${filter.days} 日以内 ` : ''}${notes.length} 件 / ${escapeHtml(timing)} / 画面への反映 <span id="proto-applied">計測中</span></div>
 					<div>追加ファイル：${assetNames.length ? escapeHtml(assetNames.join(', ')) : 'なし'}</div>
 					<div id="proto-asset-results"></div>
 					${thumbnails.errors.length ? `<div class="proto-error">描画のエラー：${escapeHtml(thumbnails.errors.join(' | '))}</div>` : ''}
-				</div>`;
+				</div>
+				${more ? `<div class="proto-more">ほかにも${filter.days !== null ? ` ${filter.days} 日以内に更新した` : ''}ノートがあります（最大表示件数 ${filter.limit} 件で切っています）</div>` : ''}`;
 			const t1 = Date.now();
 			await setHtml(`<div class="proto-grid-root" style="${escapeHtml(gridStyle(settings))}" data-sent-at="${Date.now()}">${toolbar(false)}${info}${html}</div>`);
 			const setHtmlMs = Date.now() - t1;

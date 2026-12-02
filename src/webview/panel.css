@@ -77,3 +77,11 @@
 	opacity: 0.85;
 	word-break: break-all;
 }
+
+/* v0.1.8: "more notes" message, at the normal font size (it was too small
+   to read as .proto-meta). */
+.proto-more {
+	margin: 8px 0;
+	opacity: 0.9;
+	white-space: normal;
+}
