@@ -1,0 +1,19 @@
+{
+	"manifest_version": 1,
+	"id": "io.github.akiratamcat.recently-updated-notes",
+	"app_min_version": "3.7",
+	"version": "0.1.0",
+	"name": "Recently Updated Notes",
+	"description": "Find and reopen the notes you updated recently, in a list or as thumbnails. / 最近更新したノートを、一覧やサムネイルで見つけて開けます。",
+	"author": "akiratamcat",
+	"homepage_url": "https://github.com/akiratamcat/joplin-plugin-recently-updated-notes",
+	"repository_url": "https://github.com/akiratamcat/joplin-plugin-recently-updated-notes",
+	"keywords": [],
+	"categories": [],
+	"screenshots": [],
+	"icons": {},
+	"promo_tile": {},
+	"platforms": [
+		"desktop"
+	]
+}
