@@ -1,5 +1,6 @@
 import joplin from 'api';
 import { escapeHtml, log, recentEntries, timeLabel } from './log';
+import { LIST_SETTING_KEYS, listFilter } from './settings';
 import { displayTitle, fetchFolderTitles, fetchRecentNotes, formatNoteTime, joplinDateTimeFormat, selectedNoteId } from './notes';
 
 // Prototype v0.1.0: the list in a panel (requirements F-1 to F-6; check P5 in
@@ -11,8 +12,8 @@ import { displayTitle, fetchFolderTitles, fetchRecentNotes, formatNoteTime, jopl
 // - polling the data API's change list (`events`, as in the REST API)
 
 const PANEL_ID = 'recentPanel';
-const LIST_COUNT = 20;
 const POLL_INTERVAL_MS = 3000;
+const DAYS_REFRESH_INTERVAL_MS = 60 * 1000;
 const REFRESH_DELAY_MS = 300;
 const NOTE_ITEM_TYPE = 1;
 const FOLDER_ITEM_TYPE = 2;
@@ -33,10 +34,15 @@ export async function registerListPanel(): Promise<ListPanel> {
 	let eventsCursor: string | null = null;
 	let pollingWorks: string = 'unknown';
 	let lastDrawMs = 0;
+	// v0.1.6: with the "within N days" filter, notes drop out as time passes
+	// without any change event, so the list is drawn again every minute.
+	let filterDays: number | null = null;
 
 	const draw = async () => {
 		const t0 = Date.now();
-		const [notes, folders, current, dateFormat] = await Promise.all([fetchRecentNotes(LIST_COUNT, false), fetchFolderTitles(), selectedNoteId(), joplinDateTimeFormat()]);
+		const filter = await listFilter();
+		const [{ notes, more }, folders, current, dateFormat] = await Promise.all([fetchRecentNotes(filter.limit, false, filter.sinceMs), fetchFolderTitles(), selectedNoteId(), joplinDateTimeFormat()]);
+		filterDays = filter.days;
 		lastDrawMs = Date.now() - t0;
 		const dayOf = (ms: number) => new Date(ms).toDateString();
 		const rows = notes.map((note, i) => `
@@ -51,7 +57,8 @@ export async function registerListPanel(): Promise<ListPanel> {
 					<strong>[試作] 最近更新したノート</strong>
 					<button data-action="refresh">更新</button>
 				</div>
-				<ul class="proto-list">${rows || '<li class="proto-meta">ノートがありません</li>'}</ul>
+				<ul class="proto-list">${rows || `<li class="proto-meta">${filter.days !== null ? `${filter.days} 日以内に更新したノートはありません` : 'ノートがありません'}</li>`}</ul>
+					${more ? `<div class="proto-meta proto-more">ほかにも${filter.days !== null ? ` ${filter.days} 日以内に更新した` : ''}ノートがあります（最大表示件数 ${filter.limit} 件で切っています）</div>` : ''}
 				<div class="proto-events">
 					<div class="proto-meta">取得 ${lastDrawMs} ms · events の定期確認：${escapeHtml(pollingWorks)}</div>
 					<div class="proto-meta">変更を知ったきっかけ（新しい順）</div>
@@ -109,6 +116,12 @@ export async function registerListPanel(): Promise<ListPanel> {
 		scheduleRefresh();
 	});
 
+	await joplin.settings.onChange(async event => {
+		if (!event.keys.some(key => LIST_SETTING_KEYS.includes(key))) return;
+		log('panel', `list settings changed: ${event.keys.join(', ')}`);
+		scheduleRefresh();
+	});
+
 	await joplin.workspace.onSyncComplete(async (event: any) => {
 		log('panel', `onSyncComplete${event && event.withErrors ? ' (with errors)' : ''}`);
 		scheduleRefresh();
@@ -145,6 +158,9 @@ export async function registerListPanel(): Promise<ListPanel> {
 		}
 	};
 	setInterval(() => void poll(), POLL_INTERVAL_MS);
+	setInterval(() => {
+		if (filterDays !== null) scheduleRefresh();
+	}, DAYS_REFRESH_INTERVAL_MS);
 	void poll();
 
 	await refreshNow();

@@ -18,11 +18,23 @@ export interface RecentNote {
 const PAGE_SIZE = 100;
 const MAX_PAGES = 20;
 
-export async function fetchRecentNotes(limit: number, withBody: boolean): Promise<RecentNote[]> {
+export interface RecentNotes {
+	notes: RecentNote[];
+	// More notes match than `limit` (the list is cut by the maximum number).
+	more: boolean;
+}
+
+// v0.1.6: `sinceMs` (the "within N days" filter, requirements F-1): notes
+// come newest first, so reading stops at the first note older than it, and
+// the work depends only on the number of matching notes. `limit` is always
+// applied as the upper bound. One more note than `limit` is looked for, to
+// tell whether the list was cut.
+export async function fetchRecentNotes(limit: number, withBody: boolean, sinceMs: number | null = null): Promise<RecentNotes> {
 	const fields = ['id', 'title', 'parent_id', 'user_updated_time', 'is_todo', 'is_conflict', 'encryption_applied', 'deleted_time', 'markup_language'];
 	if (withBody) fields.push('body');
 	const result: RecentNote[] = [];
-	for (let page = 1; page <= MAX_PAGES && result.length < limit; page++) {
+	let reachedOld = false;
+	for (let page = 1; page <= MAX_PAGES && result.length <= limit && !reachedOld; page++) {
 		const response = await joplin.data.get(['notes'], {
 			fields,
 			order_by: 'user_updated_time',
@@ -31,13 +43,17 @@ export async function fetchRecentNotes(limit: number, withBody: boolean): Promis
 			page,
 		});
 		for (const note of response.items) {
+			if (sinceMs !== null && note.user_updated_time < sinceMs) {
+				reachedOld = true;
+				break;
+			}
 			if (note.is_conflict || note.encryption_applied || note.deleted_time) continue;
 			result.push(note);
-			if (result.length >= limit) break;
+			if (result.length > limit) break;
 		}
 		if (!response.has_more) break;
 	}
-	return result;
+	return { notes: result.slice(0, limit), more: result.length > limit };
 }
 
 export async function fetchFolderTitles(): Promise<Map<string, string>> {

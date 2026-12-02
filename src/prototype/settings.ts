@@ -8,6 +8,57 @@ import { SettingItemType } from 'api/types';
 
 export const SECTION = 'recentNotes';
 
+export const MAX_NOTES_KEY = 'maxNotes';
+const MAX_NOTES_DEFAULT = 20;
+const MAX_NOTES_MIN = 5;
+const MAX_NOTES_MAX = 50;
+
+// v0.1.6: how the list is narrowed (requirements F-1, F-7): the newest notes
+// up to the maximum number, or the notes updated within N days, also up to
+// the maximum number.
+export const FILTER_MODE_KEY = 'filterMode';
+export const FILTER_DAYS_KEY = 'filterDays';
+const FILTER_DAYS_DEFAULT = 7;
+const FILTER_DAYS_MIN = 1;
+const FILTER_DAYS_MAX = 365;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export const LIST_SETTING_KEYS = [MAX_NOTES_KEY, FILTER_MODE_KEY, FILTER_DAYS_KEY];
+
+export interface ListFilter {
+	limit: number;
+	// The number of days, or null for "the newest notes".
+	days: number | null;
+	// The oldest user_updated_time to show, or null.
+	sinceMs: number | null;
+}
+
+export async function listFilter(): Promise<ListFilter> {
+	const limit = await maxNotes();
+	let mode = 'count';
+	let days = FILTER_DAYS_DEFAULT;
+	try {
+		mode = String(await joplin.settings.value(FILTER_MODE_KEY));
+		const n = Number(await joplin.settings.value(FILTER_DAYS_KEY));
+		if (isFinite(n)) days = Math.min(FILTER_DAYS_MAX, Math.max(FILTER_DAYS_MIN, Math.round(n)));
+	} catch (error) {
+		// Use the defaults.
+	}
+	if (mode !== 'days') return { limit, days: null, sinceMs: null };
+	// "Within N days": the last N x 24 hours from now.
+	return { limit, days, sinceMs: Date.now() - days * DAY_MS };
+}
+
+export async function maxNotes(): Promise<number> {
+	try {
+		const n = Number(await joplin.settings.value(MAX_NOTES_KEY));
+		if (isFinite(n)) return Math.min(MAX_NOTES_MAX, Math.max(MAX_NOTES_MIN, Math.round(n)));
+	} catch (error) {
+		// Use the default.
+	}
+	return MAX_NOTES_DEFAULT;
+}
+
 interface GridSettingDef {
 	key: string;
 	label: string;
@@ -20,13 +71,13 @@ interface GridSettingDef {
 }
 
 const DEFS: GridSettingDef[] = [
-	{ key: 'gridCardMinWidth', label: 'グリッド：カードの最小の幅', unit: 'px', value: 220, minimum: 100, maximum: 800, step: 10,
+	{ key: 'gridCardMinWidth', label: 'グリッド：カードの最小の幅', unit: 'px', value: 300, minimum: 100, maximum: 800, step: 10,
 		description: 'カードの幅の下限。この幅のカードが入るだけ列を並べ、余った幅はカードに分ける。小さくすると列が増える。' },
 	{ key: 'gridGap', label: 'グリッド：カードの間隔', unit: 'px', value: 12, minimum: 0, maximum: 64, step: 1,
 		description: 'カードとカードの間のすき間。' },
-	{ key: 'gridThumbHeight', label: 'グリッド：サムネイルの高さ', unit: 'px', value: 180, minimum: 40, maximum: 800, step: 10,
+	{ key: 'gridThumbHeight', label: 'グリッド：サムネイルの高さ', unit: 'px', value: 240, minimum: 40, maximum: 800, step: 10,
 		description: 'サムネイルの枠の高さ。入りきらない部分は下で切れる。' },
-	{ key: 'gridThumbScale', label: 'グリッド：サムネイルの縮小率', unit: '%', value: 50, minimum: 10, maximum: 100, step: 5,
+	{ key: 'gridThumbScale', label: 'グリッド：サムネイルの縮小率', unit: '%', value: 70, minimum: 10, maximum: 100, step: 5,
 		description: 'ノートを描いてから縮める割合。ノートは「カードの幅 ÷ 縮小率」の幅で描かれる。大きくすると、枠の大きさは同じまま中身が大きく見え、1 行に入る文字は少なくなる。' },
 	{ key: 'gridThumbPaddingY', label: 'グリッド：サムネイルの上下の余白', unit: 'px', value: 12, minimum: 0, maximum: 100, step: 1,
 		description: 'サムネイルの中の上下の余白（縮める前の大きさ）。' },
@@ -41,9 +92,9 @@ const DEFS: GridSettingDef[] = [
 		description: 'カードの下のノート名の文字の大きさ。' },
 	{ key: 'gridMetaFontSizePx', label: 'グリッド：更新日時とノートブック名の文字の大きさ', unit: 'px', value: 13, minimum: 8, maximum: 48, step: 1,
 		description: 'カードの下の更新日時とノートブック名の文字の大きさ。' },
-	{ key: 'gridMetaOpacity', label: 'グリッド：更新日時とノートブック名の濃さ', unit: '%', value: 80, minimum: 20, maximum: 100, step: 5,
+	{ key: 'gridMetaOpacity', label: 'グリッド：更新日時とノートブック名の濃さ', unit: '%', value: 85, minimum: 20, maximum: 100, step: 5,
 		description: '100 で、ノート名と同じ濃さ。小さくすると薄くなる。' },
-	{ key: 'gridCaptionLineHeight', label: 'グリッド：カードの下の文字の行の間隔', unit: '%', value: 140, minimum: 100, maximum: 300, step: 5,
+	{ key: 'gridCaptionLineHeight', label: 'グリッド：カードの下の文字の行の間隔', unit: '%', value: 160, minimum: 100, maximum: 300, step: 5,
 		description: 'ノート名、更新日時、ノートブック名の 1 行が縦に占める幅（CSS の line-height）。文字の大きさに対する割合で、文字の大きさは変わらない。大きくすると行と行の間が広がる。' },
 	{ key: 'gridCaptionPadding', label: 'グリッド：カードの下の文字のまわりの余白', unit: 'px', value: 8, minimum: 0, maximum: 40, step: 1,
 		description: 'ノート名、更新日時、ノートブック名のまわりの余白。' },
@@ -74,6 +125,46 @@ export async function registerSettings() {
 			step: def.step,
 		};
 	}
+	// v0.1.5: the number of notes, a basic (not advanced) setting shared by the
+	// panel's list and the grid (requirements F-1, F-7, F-8).
+	items[MAX_NOTES_KEY] = {
+		value: MAX_NOTES_DEFAULT,
+		type: SettingItemType.Int,
+		section: SECTION,
+		public: true,
+		advanced: false,
+		label: '最大表示件数（件）',
+		description: `パネルの一覧とグリッドに表示するノートの数の上限。初期値：${MAX_NOTES_DEFAULT} 件（${MAX_NOTES_MIN}〜${MAX_NOTES_MAX}）`,
+		minimum: MAX_NOTES_MIN,
+		maximum: MAX_NOTES_MAX,
+		step: 1,
+	};
+	items[FILTER_MODE_KEY] = {
+		value: 'count',
+		type: SettingItemType.String,
+		isEnum: true,
+		options: {
+			count: '新しい順に最大表示件数まで',
+			days: '更新日時が指定した日数以内（最大表示件数まで）',
+		},
+		section: SECTION,
+		public: true,
+		advanced: false,
+		label: '絞り込み方',
+		description: 'パネルの一覧とグリッドに出すノートの選び方。どちらでも、最大表示件数を超えない。初期値：新しい順に最大表示件数まで',
+	};
+	items[FILTER_DAYS_KEY] = {
+		value: FILTER_DAYS_DEFAULT,
+		type: SettingItemType.Int,
+		section: SECTION,
+		public: true,
+		advanced: false,
+		label: '日数（日）',
+		description: `絞り込み方が「更新日時が指定した日数以内」のときに使う。いまから N × 24 時間以内に更新したノートを出す。初期値：${FILTER_DAYS_DEFAULT} 日（${FILTER_DAYS_MIN}〜${FILTER_DAYS_MAX}）`,
+		minimum: FILTER_DAYS_MIN,
+		maximum: FILTER_DAYS_MAX,
+		step: 1,
+	};
 	await joplin.settings.registerSettings(items);
 }
 

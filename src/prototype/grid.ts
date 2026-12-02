@@ -4,7 +4,7 @@ import { escapeHtml, log, timeLabel } from './log';
 import { DateTimeFormat } from './dateFormat';
 import { displayTitle, fetchFolderTitles, fetchRecentNotes, formatNoteTime, joplinDateTimeFormat, RecentNote, selectedNoteId } from './notes';
 import { PluginAsset, renderThumbnails, RenderMode, setExcerptLimits } from './render';
-import { GRID_SETTING_KEYS, gridSettings, gridStyle } from './settings';
+import { GRID_SETTING_KEYS, gridSettings, gridStyle, LIST_SETTING_KEYS, listFilter } from './settings';
 
 // Prototype v0.1.0: the grid of thumbnails in the main window's editor area
 // (requirements F-8, F-9; checks P1-P4 and P6 in docs/03_test/prototype.md).
@@ -33,7 +33,6 @@ const MAIN_WINDOW_HANDLE_SUFFIX = `-${VIEW_ID}-default`;
 const SHOWN_EDITOR_VIEWS_SETTING = 'plugins.shownEditorViewIds';
 const AUTO_REOPEN_WINDOW_MS = 2000;
 const STARTUP_REOPEN_WINDOW_MS = 5000;
-const GRID_NOTE_COUNT = 50;
 
 async function globalSetting(key: string): Promise<any> {
 	try {
@@ -126,7 +125,8 @@ export async function registerGridView(): Promise<GridView> {
 		try {
 			await drawLoading();
 			const t0 = Date.now();
-			const [notes, folders, dateFormat, settings] = await Promise.all([fetchRecentNotes(GRID_NOTE_COUNT, true), fetchFolderTitles(), joplinDateTimeFormat(), gridSettings()]);
+			const filter = await listFilter();
+			const [{ notes, more }, folders, dateFormat, settings] = await Promise.all([fetchRecentNotes(filter.limit, true, filter.sinceMs), fetchFolderTitles(), joplinDateTimeFormat(), gridSettings()]);
 			const fetchMs = Date.now() - t0;
 			setExcerptLimits(settings.gridExcerptLines, settings.gridExcerptChars);
 			const thumbnails = await renderThumbnails(notes, mode);
@@ -136,7 +136,7 @@ export async function registerGridView(): Promise<GridView> {
 			const assetNames = thumbnails.pluginAssets.map(a => `${a.name} (${a.mime}${a.pathIsAbsolute ? ', absolute' : ''})`);
 			const info = `
 				<div class="proto-info">
-					<div>${notes.length} 件 / ${escapeHtml(timing)} / 画面への反映 <span id="proto-applied">計測中</span></div>
+					<div>${filter.days !== null ? `${filter.days} 日以内 ` : ''}${notes.length} 件${more ? `（ほかにもあります。最大表示件数 ${filter.limit} 件で切っています）` : ''} / ${escapeHtml(timing)} / 画面への反映 <span id="proto-applied">計測中</span></div>
 					<div>追加ファイル：${assetNames.length ? escapeHtml(assetNames.join(', ')) : 'なし'}</div>
 					<div id="proto-asset-results"></div>
 					${thumbnails.errors.length ? `<div class="proto-error">描画のエラー：${escapeHtml(thumbnails.errors.join(' | '))}</div>` : ''}
@@ -172,7 +172,7 @@ export async function registerGridView(): Promise<GridView> {
 		return `
 			<style>${cssStrings.join('\n')}</style>
 			<script type="application/json" id="proto-assets">${assetJson}</script>
-			<div class="proto-grid">${cards}</div>`;
+			${cards ? `<div class="proto-grid">${cards}</div>` : `<p class="proto-info">表示するノートがありません（絞り込みの条件に合うノートがない）</p>`}`;
 	};
 
 	const close = async (why: string): Promise<boolean> => {
@@ -308,7 +308,7 @@ export async function registerGridView(): Promise<GridView> {
 
 	// v0.1.4: draw again when a grid setting changes while the grid is shown.
 	await joplin.settings.onChange(async event => {
-		if (!event.keys.some(key => GRID_SETTING_KEYS.includes(key))) return;
+		if (!event.keys.some(key => LIST_SETTING_KEYS.includes(key) || GRID_SETTING_KEYS.includes(key))) return;
 		log('grid', `settings changed: ${event.keys.join(', ')}`);
 		if (gridOnNote && await isVisible()) await render();
 	});
