@@ -80,7 +80,7 @@ Joplin 本体
 | Joplin の「エディタの切り替え」ボタン | グリッドを表示する。もう一度押すと元のエディタに戻る。すべてのノートで有効なエディタビューを持つほかのプラグインと一緒に入れると、押すたびに順番に表示が回る（Joplin 本体の仕様、U-19） |
 
 - 別ウィンドウで開いたノートから上の操作をしたときは、「グリッドはメインウィンドウでだけ使えます」とトーストで案内し、どちらのウィンドウも変えない（U-12。試作 v0.1.1 で確認）。
-- ノートを 1 つも選んでいないとき（空のノートブックなど）は、「ノートを選んでから表示してください」と案内する（エディタビューの制約、F-9）。
+- ノートを 1 つも選んでいないとき（空のノートブックなど）は、「ノートを選んでから表示してください」と案内する（エディタビューの制約、F-9）。空のノートブックを選んでいるときにこうなることを、試作で確かめた。一覧の先頭のノートを開いてからグリッドを出す案もあったが、選んでいたノートブックが変わるため採らず、案内のままにする（2026-12-03 決定）。
 
 ### 2.4 文字
 
@@ -204,7 +204,8 @@ Note History Diff の `editorViewController.ts`（1.2.1）の仕組みを使う�
 | `src/index.ts` | 起動。設定、パネル、グリッド、コマンド、メニュー、ツールバーのボタンを登録する | `joplin.plugins`、`joplin.commands`、`joplin.views.menuItems`、`joplin.views.toolbarButtons` |
 | `src/settings.ts` | 設定の登録と読み取り、範囲の外の値の扱い、グリッドの CSS 変数 | `joplin.settings` |
 | `src/notes/noteSource.ts` | 一覧の読み込み（4.1）。ノートブック名とフルパス | `joplin.data` |
-| `src/notes/changeWatcher.ts` | 自動更新のきっかけの見張りとまとめ（4.2） | `joplin.data`（`events`）、`joplin.workspace`、`joplin.settings` |
+| `src/notes/changeWatcher.ts` | 自動更新のきっかけの見張りとまとめ（4.2）。`events` の確認、ノートブックの比較、300 ms のまとめ、1 分ごとの取り直し。Joplin の API には触れない（データ API は引数で受け取る） | `joplin.data`（`events`、`folders`） |
+| `src/notes/changeTriggers.ts` | Joplin のイベント（`onNoteChange`、`onSyncComplete`、`onNoteSelectionChange`、設定の変更）を `changeWatcher.ts` に伝える（段階 4 で分けた） | `joplin.workspace`、`joplin.settings` |
 | `src/notes/excerpt.ts` | 本文の冒頭の切り出し（4.3）。Joplin の API には触れない | ― |
 | `src/thumbnails/thumbnailRenderer.ts` | サムネイルの描画と、描画結果の覚え（4.3） | `renderMarkup` コマンド |
 | `src/panelController.ts` | パネルの作成、描画、操作の受け取り | `joplin.views.panels` |
