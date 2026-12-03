@@ -8,3 +8,6 @@ evidence/
 
 # Generated from locales/*.po (npm run i18n:compile)
 src/i18n/catalog/
+
+# Made by npm run test-notes (scripts/make-test-notes.mjs)
+test-notes/

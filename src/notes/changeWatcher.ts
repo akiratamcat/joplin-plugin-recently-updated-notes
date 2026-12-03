@@ -181,7 +181,7 @@ export class ChangeWatcher {
 		}
 	}
 
-	// For the prototype's status.
+	// The events cursor (for the tests).
 	public cursor(): string | null {
 		return this.eventsCursor;
 	}

@@ -1,6 +1,6 @@
 {
   "name": "joplin-plugin-recently-updated-notes",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Find and reopen the notes you updated recently, in a list or as thumbnails. / 最近更新したノートを、一覧やサムネイルで見つけて開けます。",
   "repository": {
     "type": "git",
@@ -12,6 +12,7 @@
     "i18n:extract": "node scripts/i18n-extract.mjs",
     "i18n:compile": "node scripts/i18n-compile.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
+    "test-notes": "node scripts/make-test-notes.mjs",
     "dist": "npm run i18n:compile && webpack --env joplin-plugin-config=buildMain && webpack --env joplin-plugin-config=buildExtraScripts && webpack --env joplin-plugin-config=createArchive",
     "prepare": "npm run dist",
     "updateVersion": "webpack --env joplin-plugin-config=updateVersion",

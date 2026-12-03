@@ -37,6 +37,10 @@ export interface Strings {
 	noBody: string;
 	loading: string;
 	gridFailed: (error: string) => string;
+	// Why the grid was not shown (design section 2.3).
+	gridNeedsNote: string;
+	gridMainWindowOnly: string;
+	gridNotReady: string;
 	// Settings (design section 3).
 	settingsSectionDescription: string;
 	// Label and description (without the default) of each setting, by key.
@@ -87,6 +91,12 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 		loading: t._('Loading…'),
 		// TRANSLATORS: Shown in the grid when the notes could not be read. {error} is the error message (English).
 		gridFailed: error => t._('The notes could not be shown: {error}', { error }),
+		// TRANSLATORS: Message when the grid is asked for while no note is selected (for example in an empty notebook). The grid is shown in place of a note's editor.
+		gridNeedsNote: t._('Select a note first, then show the grid.'),
+		// TRANSLATORS: Message when the grid is asked for from a note opened in a separate window.
+		gridMainWindowOnly: t._('The grid can only be shown in the main window.'),
+		// TRANSLATORS: Message when the grid is asked for just after Joplin started, before it is ready.
+		gridNotReady: t._('The grid is not ready yet. Wait a moment and try again.'),
 
 		// TRANSLATORS: Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
 		settingsSectionDescription: t._('The settings for the font sizes of the panel and the look of the grid are under "Show Advanced Settings".'),

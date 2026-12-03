@@ -1,22 +1,25 @@
 import joplin from 'api';
-import { MenuItemLocation, ToastType } from 'api/types';
-import { log, statusText } from './prototype/log';
-import { GRID_KEYS, loadStrings, LIST_KEYS, PANEL_KEYS, registerSettings } from './settings';
+import { MenuItemLocation, ToastType, ToolbarButtonLocation } from 'api/types';
 import { Grid, registerGrid, ShowResult } from './gridController';
+import { log } from './log';
 import { ChangeWatcher } from './notes/changeWatcher';
 import { connectChangeTriggers } from './notes/changeTriggers';
 import { createListPanel, ListPanel } from './panelController';
-import { createTestNotes } from './prototype/testNotes';
+import { GRID_KEYS, loadStrings, LIST_KEYS, PANEL_KEYS, registerSettings } from './settings';
 
-// Prototype v0.1.0: commands for the checks in docs/03_test/prototype.md.
+// Starts the plugin (design section 5): the settings, the list panel (2.1),
+// the grid (2.2), the change watcher that updates both (4.2), and the entry
+// points (2.3, D-6).
+
+// Command names: users may give them keyboard shortcuts, so keep them.
+const SHOW_GRID_COMMAND = 'recentlyUpdatedNotes.showGrid';
+const TOGGLE_PANEL_COMMAND = 'recentlyUpdatedNotes.togglePanel';
 
 joplin.plugins.register({
 	onStart: async function() {
 		const strings = await loadStrings();
 		await registerSettings(strings);
-		// v0.6.0: the production panel (design section 2.1); v0.7.0: the
-		// production grid (section 2.2). Both are updated by the change
-		// watcher (section 4.2).
+
 		let panel: ListPanel | null = null;
 		let grid: Grid | null = null;
 		const updateView = async (name: string, update: () => Promise<void>) => {
@@ -47,80 +50,48 @@ joplin.plugins.register({
 		watcher.start();
 		await watcher.refreshNow('manual');
 
-		// The messages are the prototype's until the entry points are made
-		// (stage 7).
+		// Why the grid was not shown (design 2.3): the window and the view stay
+		// as they are.
 		const showMessages: Record<Exclude<ShowResult, 'shown'>, string> = {
-			noNote: 'ノートを選んでから表示してください（試作）',
-			otherWindow: 'グリッド表示はメインウィンドウでだけ使えます（試作）',
-			notReady: 'グリッド表示の準備ができていません。少し待ってからもう一度試してください（試作）',
+			noNote: strings.gridNeedsNote,
+			otherWindow: strings.gridMainWindowOnly,
+			notReady: strings.gridNotReady,
 		};
 
 		await joplin.commands.register({
-			name: 'recentNotesProtoShowGrid',
-			label: '[試作] グリッドを表示',
+			name: SHOW_GRID_COMMAND,
+			label: strings.showGridCommand,
+			iconName: 'fas fa-th-large',
 			execute: async () => {
 				const result = await grid!.show();
-				if (result !== 'shown') await joplin.views.dialogs.showToast({ message: showMessages[result], type: ToastType.Info, duration: 4000 });
+				if (result === 'shown') return;
+				try {
+					await joplin.views.dialogs.showToast({ message: showMessages[result], type: ToastType.Info, duration: 4000 });
+				} catch (error) {
+					log('grid', `toast failed: ${error}`);
+				}
 			},
 		});
 
 		await joplin.commands.register({
-			name: 'recentNotesProtoTogglePanel',
-			label: '[試作] パネルの表示を切り替え',
+			name: TOGGLE_PANEL_COMMAND,
+			label: strings.togglePanelCommand,
+			iconName: 'fas fa-list',
 			execute: async () => {
 				await panel!.toggle();
 			},
 		});
 
-		await joplin.commands.register({
-			name: 'recentNotesProtoCreateTestNotes',
-			label: '[試作] テスト用ノートを作る',
-			execute: async () => {
-				try {
-					const message = await createTestNotes();
-					await joplin.views.dialogs.showToast({ message, type: ToastType.Success, duration: 6000 });
-				} catch (error) {
-					log('test', `failed: ${error && error.message ? error.message : error}`);
-					await joplin.views.dialogs.showToast({ message: `テスト用ノートを作れませんでした：${error}`, type: ToastType.Error, duration: 6000 });
-				}
-			},
-		});
-
-		await joplin.commands.register({
-			name: 'recentNotesProtoCopyStatus',
-			label: '[試作] 状態をコピー',
-			execute: async () => {
-				let version = 'unknown';
-				try {
-					const info = await joplin.versionInfo();
-					version = `${info.version} (${info.platform})`;
-				} catch (error) {
-					// Older Joplin: not available.
-				}
-				let isolate = 'unknown';
-				try {
-					isolate = String(await joplin.settings.globalValue('featureFlag.plugins.isolatePluginWebViews'));
-				} catch (error) {
-					// Not readable.
-				}
-				const text = statusText({
-					'Joplin': version,
-					'isolatePluginWebViews': isolate,
-					'Events cursor': watcher.cursor() || 'none',
-					...grid!.status(),
-				});
-				await joplin.clipboard.writeText(text);
-				await joplin.views.dialogs.showToast({ message: '状態をクリップボードにコピーしました（試作）', type: ToastType.Success, duration: 3000 });
-			},
-		});
-
-		await joplin.views.menus.create('recentNotesProtoMenu', '[試作] Recently Updated Notes', [
-			{ commandName: 'recentNotesProtoShowGrid' },
-			{ commandName: 'recentNotesProtoTogglePanel' },
-			{ commandName: 'recentNotesProtoCreateTestNotes' },
-			{ commandName: 'recentNotesProtoCopyStatus' },
+		// Tools > Recently Updated Notes: both commands.
+		await joplin.views.menus.create('recentlyUpdatedNotes.toolsMenu', strings.pluginName, [
+			{ commandName: SHOW_GRID_COMMAND },
+			{ commandName: TOGGLE_PANEL_COMMAND },
 		], MenuItemLocation.Tools);
+		// View: the panel, where other panel plugins put theirs.
+		await joplin.views.menuItems.create('recentlyUpdatedNotes.togglePanelViewMenu', TOGGLE_PANEL_COMMAND, MenuItemLocation.View);
+		// The note toolbar: the grid, next to Note History Diff's button.
+		await joplin.views.toolbarButtons.create('recentlyUpdatedNotes.showGridButton', SHOW_GRID_COMMAND, ToolbarButtonLocation.NoteToolbar);
 
-		log('grid', 'plugin started');
+		log('notes', 'plugin started');
 	},
 });

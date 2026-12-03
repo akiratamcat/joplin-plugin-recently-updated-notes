@@ -79,6 +79,8 @@ Joplin 本体
 | キーボードショートカット | 初期のキーは割り当てない。利用者が Joplin のキーボード設定で割り当てる |
 | Joplin の「エディタの切り替え」ボタン | グリッドを表示する。もう一度押すと元のエディタに戻る。すべてのノートで有効なエディタビューを持つほかのプラグインと一緒に入れると、押すたびに順番に表示が回る（Joplin 本体の仕様、U-19） |
 
+- コマンドの名前は `recentlyUpdatedNotes.showGrid`（アイコン `fas fa-th-large`）と `recentlyUpdatedNotes.togglePanel`（アイコン `fas fa-list`）。利用者がキーボードショートカットを割り当てるので、あとから変えない（段階 7、2026-12-03）。
+- 案内（トースト）の文言：ノート未選択「ノートを選んでから、グリッドを表示してください。」、別ウィンドウ「グリッドはメインウィンドウでだけ表示できます。」、起動直後でまだ準備ができていないとき「グリッドの準備ができていません。少し待ってから、もう一度試してください。」
 - 別ウィンドウで開いたノートから上の操作をしたときは、「グリッドはメインウィンドウでだけ使えます」とトーストで案内し、どちらのウィンドウも変えない（U-12。試作 v0.1.1 で確認）。
 - ノートを 1 つも選んでいないとき（空のノートブックなど）は、「ノートを選んでから表示してください」と案内する（エディタビューの制約、F-9）。空のノートブックを選んでいるときにこうなることを、試作で確かめた。一覧の先頭のノートを開いてからグリッドを出す案もあったが、選んでいたノートブックが変わるため採らず、案内のままにする（2026-12-03 決定）。
 
@@ -227,10 +229,12 @@ Note History Diff の `editorViewController.ts`（1.2.1）の仕組みを使う�
 | `src/gridController.ts` | エディタビューの登録と開け閉め（4.4）、グリッドの描画 | `joplin.views.editors`、`showEditorPlugin` コマンド |
 | `src/ui/listView.ts`、`src/ui/gridView.ts` | パネルとグリッドの HTML を組み立てる。Joplin の API には触れない | ― |
 | `src/ui/html.ts` | HTML のエスケープ。`listView.ts` と `gridView.ts` で使う（段階 5 で分けた） | ― |
+| `src/log.ts` | 動きの記録。Joplin の開発者ツールのコンソールに出す（ヘルプ → 開発者ツールの切り替え）。試作の「状態をコピー」の代わり（段階 7） | `console.debug` |
 | `src/ui/dateFormat.ts` | 絶対表示（Note History Diff から）と相対表示（4.5） | ― |
 | `src/ui/i18n.ts`、`src/i18n/gettext.ts`、`locales/*.po` | 翻訳（Note History Diff と同じ仕組み） | `joplin.settings`（`locale`） |
 | `src/webview/panel.js`・`panel.css` | パネルの webview。クリックを本体へ伝える | `webviewApi.postMessage` |
 | `src/webview/grid.js`・`grid.css` | グリッドの webview。クリック、表示されたこと（`shown`）、追加ファイルの読み込み | `webviewApi.postMessage` |
+| `scripts/make-test-notes.mjs` | 手動テスト用のノートをフォルダーに書き出す（D-9）。Joplin の「インポート → MD - Markdown (Directory)」で取り込む。ファイルの更新日時をずらして、相対表示と日数の絞り込みを確かめられるようにする（`npm run test-notes`） | ― |
 | `scripts/i18n-*.mjs` | PO ファイルの抽出・変換・確認（Note History Diff と同じ） | ― |
 
 - 試作のファイル（`src/prototype/`）は、本番のファイルに置き換えたあとで消す。テスト用ノートを作るコマンドは、本番のプラグインには入れない（D-9）。

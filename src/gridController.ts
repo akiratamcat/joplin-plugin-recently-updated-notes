@@ -55,8 +55,6 @@ export interface Grid {
 	update(reasons: Set<ChangeReason>): Promise<void>;
 	// Whether the grid must be drawn again every minute.
 	timeRefreshNeeded(): boolean;
-	// For the prototype's "copy status" command.
-	status(): Record<string, string>;
 }
 
 async function globalSetting(key: string): Promise<any> {
@@ -109,7 +107,6 @@ export async function registerGrid(options: GridOptions): Promise<Grid> {
 	let drawing = false;
 	let drawAgain = false;
 	let settings: Settings | null = null;
-	let lastDraw = 'none';
 
 	const isVisible = async () => {
 		if (!viewHandle) return false;
@@ -154,7 +151,7 @@ export async function registerGrid(options: GridOptions): Promise<Grid> {
 			now: start,
 			look: settings.grid,
 		}, strings));
-		lastDraw = `${notes.length} notes, ${thumbnails.rendered} drawn, fetch ${fetched - start} ms, render ${rendered - fetched} ms, kept ${renderer.size()}`;
+		const lastDraw = `${notes.length} notes, ${thumbnails.rendered} drawn, fetch ${fetched - start} ms, render ${rendered - fetched} ms, kept ${renderer.size()}`;
 		log(`grid drawn: ${lastDraw}${thumbnails.errors.length ? `, ${thumbnails.errors.length} failed` : ''}`);
 		for (const error of thumbnails.errors) log(`thumbnail failed: ${error}`);
 	};
@@ -365,11 +362,5 @@ export async function registerGrid(options: GridOptions): Promise<Grid> {
 			await draw();
 		},
 		timeRefreshNeeded: () => !!gridOnNote && !!settings && (settings.filterMode === 'days' || settings.dateDisplay === 'relative'),
-		status: () => ({
-			'Grid view handle': viewHandle || 'none',
-			'Grid open on note': gridOnNote || 'no',
-			'Main window note': windowNoteId || 'none',
-			'Grid last draw': lastDraw,
-		}),
 	};
 }
