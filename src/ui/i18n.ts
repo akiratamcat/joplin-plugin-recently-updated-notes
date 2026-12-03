@@ -33,6 +33,10 @@ export interface Strings {
 	moreNotesWithinDays: (days: number, limit: number) => string;
 	noNotes: string;
 	noNotesWithinDays: (days: number) => string;
+	// The grid (design section 2.2): an empty note's thumbnail (D-4).
+	noBody: string;
+	loading: string;
+	gridFailed: (error: string) => string;
 	// Settings (design section 3).
 	settingsSectionDescription: string;
 	// Label and description (without the default) of each setting, by key.
@@ -77,6 +81,12 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 		noNotes: t._('No notes.'),
 		// TRANSLATORS: Shown instead of the list when no note was updated within the number of days ({count}, the setting "Number of days").
 		noNotesWithinDays: days => t.ngettext('No notes were updated within {count} day.', 'No notes were updated within {count} days.', days, { count: number(days) }),
+		// TRANSLATORS: Shown in the thumbnail of a note whose body is empty.
+		noBody: t._('(No content)'),
+		// TRANSLATORS: Shown in the grid while it is being drawn.
+		loading: t._('Loading…'),
+		// TRANSLATORS: Shown in the grid when the notes could not be read. {error} is the error message (English).
+		gridFailed: error => t._('The notes could not be shown: {error}', { error }),
 
 		// TRANSLATORS: Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
 		settingsSectionDescription: t._('The settings for the font sizes of the panel and the look of the grid are under "Show Advanced Settings".'),

@@ -20,7 +20,10 @@
 	margin-bottom: 6px;
 }
 
+/* The size of the heading of Joplin's sidebar ("Notebooks"): 1.1 times
+   Joplin's font size, 13 px by default (U-26). */
 .rn-heading {
+	font-size: calc(var(--joplin-font-size, 12px) * 1.1);
 	font-weight: bold;
 	white-space: nowrap;
 	overflow: hidden;

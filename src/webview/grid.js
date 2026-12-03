@@ -1,13 +1,15 @@
-// Prototype v0.1.0: runs inside the grid view (editor area).
-// - Clicking a card asks the plugin to open that note; toolbar buttons carry
-//   a data-action attribute.
+// Runs inside the grid view in the editor area (design sections 2.2, 4.3, 4.4).
+// - Clicking a card asks the plugin to open its note; the buttons carry a
+//   data-action attribute ("refresh", "close").
 // - Tells the plugin when the view becomes visible ("shown"), as Note History
 //   Diff does: Joplin does not always send an update when the user shows the
 //   view with the "toggle editor" button.
-// - P2: when the plugin sends the renderer's plugin assets, loads them from
-//   the note viewer's folder in the app (relative to this page, which is
-//   services/plugins/UserWebviewIndex.html in the app) and reports whether
-//   each one loaded.
+// - Loads the renderer's plugin assets (KaTeX's CSS, Mermaid's script...)
+//   listed in #rg-assets from the note viewer's folder in the app (relative
+//   to this page, services/plugins/UserWebviewIndex.html in the app), only
+//   the ones not loaded yet, then sends "joplin-noteDidUpdate" so that
+//   Mermaid draws its diagrams (U-17, prototype P2). Fonts are loaded by the
+//   CSS, not here.
 (function() {
 	const ASSET_BASE = '../../gui/note-viewer/pluginAssets/';
 	const loadedAssets = {};
@@ -24,7 +26,7 @@
 			if (!button.disabled) post({ type: button.getAttribute('data-action') });
 			return;
 		}
-		const card = event.target.closest('.proto-card');
+		const card = event.target.closest('.rg-card');
 		if (card) {
 			event.preventDefault();
 			event.stopPropagation();
@@ -32,18 +34,14 @@
 		}
 	}, true);
 
-	function reportAsset(name, url, result) {
-		const box = document.getElementById('proto-asset-results');
-		if (box) {
-			const line = document.createElement('div');
-			line.textContent = name + ': ' + result;
-			box.appendChild(line);
-		}
-		post({ type: 'assetResult', name: name, url: url, result: result });
+	function noteDidUpdate() {
+		// Joplin's note viewer sends this event after the note is shown;
+		// renderer scripts such as Mermaid's listen to it.
+		document.dispatchEvent(new Event('joplin-noteDidUpdate'));
 	}
 
 	function loadAssets() {
-		const data = document.getElementById('proto-assets');
+		const data = document.getElementById('rg-assets');
 		if (!data) return;
 		let assets = [];
 		try {
@@ -52,17 +50,9 @@
 			return;
 		}
 		let pendingScripts = 0;
-		const scriptsDone = function() {
-			// Joplin's note viewer sends this event after the note is shown;
-			// renderer scripts such as Mermaid's listen to it.
-			document.dispatchEvent(new Event('joplin-noteDidUpdate'));
-		};
 		assets.forEach(function(asset) {
 			const url = asset.pathIsAbsolute ? 'joplin-content://plugin-webview/' + asset.path : ASSET_BASE + asset.name;
-			if (loadedAssets[url]) {
-				reportAsset(asset.name, url, 'already loaded');
-				return;
-			}
+			if (loadedAssets[url]) return;
 			let element;
 			if (asset.mime === 'text/css') {
 				element = document.createElement('link');
@@ -73,35 +63,28 @@
 				element.src = url;
 				pendingScripts++;
 			} else {
-				reportAsset(asset.name, url, 'skipped (' + asset.mime + ')');
 				return;
 			}
+			loadedAssets[url] = true;
 			const isScript = element.tagName === 'SCRIPT';
 			element.onload = function() {
-				loadedAssets[url] = true;
-				reportAsset(asset.name, url, 'loaded');
-				if (isScript && --pendingScripts === 0) scriptsDone();
+				if (isScript && --pendingScripts === 0) noteDidUpdate();
 			};
 			element.onerror = function() {
-				reportAsset(asset.name, url, 'FAILED');
-				if (isScript && --pendingScripts === 0) scriptsDone();
+				delete loadedAssets[url];
+				post({ type: 'assetFailed', name: asset.name });
+				if (isScript && --pendingScripts === 0) noteDidUpdate();
 			};
 			document.head.appendChild(element);
 		});
-		if (pendingScripts === 0 && assets.length) scriptsDone();
+		// Scripts already loaded: draw the new content now.
+		if (pendingScripts === 0 && assets.length) noteDidUpdate();
 	}
 
 	function contentChanged() {
-		const root = document.querySelector('.proto-grid-root[data-sent-at]');
+		const root = document.querySelector('.rg-root');
 		if (!root || root === lastRoot) return;
 		lastRoot = root;
-		const sentAt = Number(root.getAttribute('data-sent-at'));
-		requestAnimationFrame(function() {
-			const ms = Date.now() - sentAt;
-			const label = document.getElementById('proto-applied');
-			if (label) label.textContent = ms + ' ms';
-			post({ type: 'applied', ms: ms });
-		});
 		loadAssets();
 	}
 

@@ -5,7 +5,7 @@ describe('clampInt', () => {
 	test.each([
 		[20, 20],
 		[4, 5],
-		[51, 50],
+		[201, 200],
 		[12.6, 13],
 		['30', 30],
 		['abc', 20],
@@ -35,8 +35,8 @@ describe('settingsFrom', () => {
 	});
 
 	test('values from Joplin, out of range ones limited', () => {
-		const s = settingsFrom({ maxNotes: 100, filterMode: 'days', filterDays: 0, dateDisplay: 'absolute', showTodos: false, gridThumbScale: 5 });
-		expect(s.maxNotes).toBe(50);
+		const s = settingsFrom({ maxNotes: 300, filterMode: 'days', filterDays: 0, dateDisplay: 'absolute', showTodos: false, gridThumbScale: 5 });
+		expect(s.maxNotes).toBe(200);
 		expect(s.filterMode).toBe('days');
 		expect(s.filterDays).toBe(1);
 		expect(s.dateDisplay).toBe('absolute');

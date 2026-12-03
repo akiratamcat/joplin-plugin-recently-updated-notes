@@ -1,4 +1,5 @@
-/* Prototype v0.1.0: grid view (P6: shrinking and the number of columns). */
+/* The grid in the editor area (design section 2.2), from the prototype's
+   grid (v0.1.0 to v0.1.8). */
 
 html, body {
 	height: 100%;
@@ -8,7 +9,7 @@ body {
 	overflow: auto;
 }
 
-.proto-grid-root {
+.rg-root {
 	padding: 8px 12px 16px;
 	box-sizing: border-box;
 	font-family: var(--joplin-font-family);
@@ -18,41 +19,56 @@ body {
 	min-height: 100%;
 }
 
-.proto-toolbar {
+.rg-header {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 6px;
-	margin-bottom: 6px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
 }
 
-.proto-toolbar button {
+/* The size of the heading of Joplin's sidebar ("Notebooks"): 1.1 times
+   Joplin's font size, 13 px by default (U-26). */
+.rg-heading {
+	font-size: calc(var(--joplin-font-size, 12px) * 1.1);
+	font-weight: bold;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.rg-buttons {
+	display: flex;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.rg-button {
 	font: inherit;
 	padding: 3px 10px;
 	cursor: pointer;
 }
 
-.proto-info {
-	font-size: 0.85em;
-	opacity: 0.85;
-	margin: 0 0 10px;
-	line-height: 1.5;
-	word-break: break-all;
+/* "Loading", "No notes" and errors. */
+.rg-message,
+.rg-empty {
+	margin: 8px 0;
 }
 
-.proto-error {
+.rg-message.-error {
 	color: #c62828;
 }
 
 /* The number of columns follows the width (requirements F-8). */
-.proto-grid {
+.rg-grid {
 	display: grid;
 	/* v0.1.4: sizes come from the settings (CSS custom properties set on
-	   .proto-grid-root); the fallbacks are the defaults. */
+	   .rg-root); the fallbacks are the defaults. */
 	grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width, 300px), 1fr));
 	gap: var(--grid-gap, 12px);
 }
 
-.proto-card {
+.rg-card {
 	border: 1px solid var(--joplin-divider-color, rgba(128, 128, 128, 0.4));
 	border-radius: 6px;
 	overflow: hidden;
@@ -62,25 +78,25 @@ body {
 	background-color: var(--joplin-background-color);
 }
 
-.proto-card {
+.rg-card {
 	transition: box-shadow 0.12s, transform 0.12s;
 }
 
 /* v0.1.2: a clearer hover: the card rises with a shadow, its frame takes the
    text color and the caption gets Joplin's hover background. */
-.proto-card:hover {
+.rg-card:hover {
 	border-color: var(--joplin-color);
 	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 	transform: translateY(-2px);
 }
 
-.proto-card:hover .proto-caption {
+.rg-card:hover .rg-caption {
 	background-color: var(--joplin-background-color-hover3, rgba(128, 128, 128, 0.18));
 }
 
 /* The note shown now: a thick frame in the text color (dark in the light
    theme, light in the dark theme). */
-.proto-card.-current {
+.rg-card.-current {
 	border: 3px solid var(--joplin-color);
 }
 
@@ -88,7 +104,7 @@ body {
    at the bottom. The note is laid out at (card width / scale), so a larger
    scale gives a narrower layout and larger text in the same box.
    v0.1.2: 0.4 (layout 2.5x the card width) -> 0.5 (2x). */
-.proto-thumb {
+.rg-thumb {
 	position: relative;
 	height: var(--thumb-height, 240px);
 	overflow: hidden;
@@ -96,7 +112,7 @@ body {
 	border-bottom: 1px solid var(--joplin-divider-color, rgba(128, 128, 128, 0.3));
 }
 
-.proto-thumb-inner {
+.rg-thumb-inner {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -110,11 +126,11 @@ body {
 	user-select: none;
 }
 
-.proto-thumb-inner #rendered-md {
+.rg-thumb-inner #rendered-md {
 	margin: 0;
 }
 
-.proto-caption {
+.rg-caption {
 	padding: var(--caption-padding, 8px);
 	/* v0.1.2: larger than the Joplin font size, which was hard to read.
 	   v0.1.4: the title and the meta lines are sized separately in px
@@ -122,7 +138,7 @@ body {
 	line-height: var(--caption-line-height, 1.6);
 }
 
-.proto-title {
+.rg-title {
 	font-size: var(--title-font-size, 14px);
 	font-weight: bold;
 	white-space: nowrap;
@@ -130,7 +146,7 @@ body {
 	text-overflow: ellipsis;
 }
 
-.proto-meta {
+.rg-meta {
 	font-size: var(--meta-font-size, 13px);
 	opacity: var(--meta-opacity, 0.85);
 	white-space: nowrap;
@@ -138,9 +154,27 @@ body {
 	text-overflow: ellipsis;
 }
 
-/* v0.1.8: "more notes" message, larger than the info lines (it was too
-   small to read), same size as the card titles. */
-.proto-more {
+/* "There are more notes": the same size as the card titles (prototype
+   v0.1.8: smaller text was hard to read). */
+.rg-more {
 	font-size: var(--title-font-size, 14px);
 	margin: 0 0 10px;
+}
+
+/* A note whose body is empty: "(No content)" faintly in the middle (D-4). */
+.rg-thumb.-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.rg-no-body {
+	opacity: 0.5;
+}
+
+/* Rendering failed: the start of the body as plain text (D-5). */
+.rg-plain {
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-family: var(--joplin-font-family);
 }

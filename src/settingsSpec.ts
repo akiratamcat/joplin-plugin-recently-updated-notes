@@ -15,8 +15,8 @@ export interface IntSpec {
 	step: number;
 }
 
-// Basic settings (requirements F-7, defaults U-8).
-export const MAX_NOTES: IntSpec = { key: 'maxNotes', value: 20, minimum: 5, maximum: 50, step: 1 };
+// Basic settings (requirements F-7, defaults U-8). Up to 200 notes (U-25).
+export const MAX_NOTES: IntSpec = { key: 'maxNotes', value: 20, minimum: 5, maximum: 200, step: 1 };
 export const FILTER_MODE_KEY = 'filterMode';
 export const FILTER_DAYS: IntSpec = { key: 'filterDays', value: 7, minimum: 1, maximum: 365, step: 1 };
 export const DATE_DISPLAY_KEY = 'dateDisplay';
