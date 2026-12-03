@@ -24,7 +24,9 @@ export type ChangeReason =
 	| 'time'
 	| 'settings'
 	// The refresh button, or the first drawing.
-	| 'manual';
+	| 'manual'
+	// A hidden view became visible and has changes to show (design D-12).
+	| 'shown';
 
 export type ChangeListener = (reasons: Set<ChangeReason>) => Promise<void>;
 

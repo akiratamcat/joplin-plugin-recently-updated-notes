@@ -29,6 +29,21 @@ export const FILTER_MODE_DEFAULT: FilterMode = 'count';
 export const DATE_DISPLAY_DEFAULT: DateDisplay = 'relative';
 export const SHOW_TODOS_DEFAULT = true;
 
+// Advanced settings: the font sizes of the panel (U-24), shown first. The
+// defaults keep the look the panel had before: Joplin's font size (12 px)
+// for the title, 0.85 of it (about 10 px) for the date and the notebook.
+export interface PanelSpec extends IntSpec {
+	unit: 'px';
+}
+
+export const PANEL_SPECS: PanelSpec[] = [
+	{ key: 'panelTitleFontSizePx', unit: 'px', value: 12, minimum: 8, maximum: 48, step: 1 },
+	{ key: 'panelDateFontSizePx', unit: 'px', value: 10, minimum: 8, maximum: 48, step: 1 },
+	{ key: 'panelNotebookFontSizePx', unit: 'px', value: 10, minimum: 8, maximum: 48, step: 1 },
+];
+
+export const PANEL_KEYS = PANEL_SPECS.map(s => s.key);
+
 // Advanced settings: the look of the grid (U-22). Defaults as tuned by the
 // user in the prototype (requirements F-7, 2026-12-02).
 export type GridUnit = 'px' | 'percent' | 'lines' | 'chars';
@@ -60,6 +75,7 @@ export const LIST_KEYS = [MAX_NOTES.key, FILTER_MODE_KEY, FILTER_DAYS.key, DATE_
 export const EXCERPT_KEYS = ['gridExcerptLines', 'gridExcerptChars'];
 
 export type GridValues = Record<string, number>;
+export type PanelValues = Record<string, number>;
 
 export interface Settings {
 	maxNotes: number;
@@ -67,6 +83,7 @@ export interface Settings {
 	filterDays: number;
 	dateDisplay: DateDisplay;
 	showTodos: boolean;
+	panel: PanelValues;
 	grid: GridValues;
 }
 
@@ -79,6 +96,8 @@ export function clampInt(spec: IntSpec, value: unknown): number {
 
 // The settings from raw values (as read from Joplin; missing ones use the defaults).
 export function settingsFrom(raw: Record<string, unknown>): Settings {
+	const panel: PanelValues = {};
+	for (const spec of PANEL_SPECS) panel[spec.key] = clampInt(spec, raw[spec.key]);
 	const grid: GridValues = {};
 	for (const spec of GRID_SPECS) grid[spec.key] = clampInt(spec, raw[spec.key]);
 	return {
@@ -87,6 +106,7 @@ export function settingsFrom(raw: Record<string, unknown>): Settings {
 		filterDays: clampInt(FILTER_DAYS, raw[FILTER_DAYS.key]),
 		dateDisplay: raw[DATE_DISPLAY_KEY] === 'absolute' ? 'absolute' : raw[DATE_DISPLAY_KEY] === 'relative' ? 'relative' : DATE_DISPLAY_DEFAULT,
 		showTodos: typeof raw[SHOW_TODOS_KEY] === 'boolean' ? raw[SHOW_TODOS_KEY] as boolean : SHOW_TODOS_DEFAULT,
+		panel,
 		grid,
 	};
 }
@@ -112,6 +132,15 @@ export function listFilterFrom(settings: Settings, now: number): ListFilter {
 		sinceMs: days === null ? null : now - days * DAY_MS,
 		showTodos: settings.showTodos,
 	};
+}
+
+// CSS custom properties for panel.css, set on the panel's root element.
+export function panelStyle(p: PanelValues): string {
+	return [
+		`--title-font-size: ${p.panelTitleFontSizePx}px`,
+		`--date-font-size: ${p.panelDateFontSizePx}px`,
+		`--notebook-font-size: ${p.panelNotebookFontSizePx}px`,
+	].join('; ');
 }
 
 // CSS custom properties for grid.css, set on the grid's root element.

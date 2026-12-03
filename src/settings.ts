@@ -2,15 +2,17 @@ import joplin from 'api';
 import { SettingItemType } from 'api/types';
 import {
 	DATE_DISPLAY_DEFAULT, DATE_DISPLAY_KEY, FILTER_DAYS, FILTER_MODE_DEFAULT, FILTER_MODE_KEY, GRID_KEYS, GRID_SPECS,
-	IntSpec, LIST_KEYS, ListFilter, listFilterFrom, MAX_NOTES, SECTION, Settings, settingsFrom, SHOW_TODOS_DEFAULT, SHOW_TODOS_KEY,
+	IntSpec, LIST_KEYS, PANEL_KEYS, PANEL_SPECS, ListFilter, listFilterFrom, MAX_NOTES, SECTION, Settings, settingsFrom, SHOW_TODOS_DEFAULT, SHOW_TODOS_KEY,
 } from './settingsSpec';
+import { DateTimeFormat } from './ui/dateFormat';
 import { Strings, stringsFor, ValueUnit } from './ui/i18n';
 
 // Registers and reads the plugin's settings (design section 3) in Joplin's
-// options: the basic settings, and the look of the grid under "Show Advanced
-// Settings". Each description ends with the default value (U-22).
+// options: the basic settings, and the font sizes of the panel and the look of
+// the grid under "Show Advanced Settings" (the panel first: Joplin lists the
+// settings in the order they are registered). Each description ends with the default value (U-22).
 
-export { GRID_KEYS, LIST_KEYS };
+export { GRID_KEYS, LIST_KEYS, PANEL_KEYS };
 
 // A description followed by its default. No space after a full-width period
 // (Japanese, Chinese).
@@ -76,13 +78,16 @@ export async function registerSettings(strings: Strings) {
 			description: withDefault(strings.settingDescription[SHOW_TODOS_KEY], strings.defaultChoice(strings.on)),
 		},
 	};
+	for (const spec of PANEL_SPECS) {
+		items[spec.key] = intItem(spec, strings, spec.unit, true);
+	}
 	for (const spec of GRID_SPECS) {
 		items[spec.key] = intItem(spec, strings, spec.unit, true);
 	}
 	await joplin.settings.registerSettings(items);
 }
 
-const ALL_KEYS = [...LIST_KEYS, ...GRID_KEYS];
+const ALL_KEYS = [...LIST_KEYS, ...PANEL_KEYS, ...GRID_KEYS];
 
 export async function readSettings(): Promise<Settings> {
 	let raw: Record<string, unknown> = {};
@@ -107,4 +112,19 @@ export async function loadStrings(): Promise<Strings> {
 		// English.
 	}
 	return stringsFor(locale);
+}
+
+// Joplin's "Date format" and "Time format" (Options > General), read again for
+// every drawing; null when they cannot be read (requirements F-4).
+export async function readDateTimeFormat(): Promise<DateTimeFormat> {
+	const read = async (key: string) => {
+		try {
+			const value = await joplin.settings.globalValue(key);
+			return typeof value === 'string' && value ? value : null;
+		} catch (error) {
+			return null;
+		}
+	};
+	const [date, time] = await Promise.all([read('dateFormat'), read('timeFormat')]);
+	return { date, time };
 }

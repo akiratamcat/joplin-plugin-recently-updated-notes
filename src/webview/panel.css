@@ -1,7 +1,7 @@
-/* Prototype v0.1.0: list panel. */
+/* The list panel (design section 2.1). */
 
 /* Joplin's panel page hides overflow: the panel scrolls by itself. */
-.proto-panel {
+.rn-panel {
 	height: 100vh;
 	overflow-y: auto;
 	box-sizing: border-box;
@@ -12,7 +12,7 @@
 	background-color: var(--joplin-background-color);
 }
 
-.proto-header {
+.rn-header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -20,68 +20,72 @@
 	margin-bottom: 6px;
 }
 
-.proto-header button {
+.rn-heading {
+	font-weight: bold;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.rn-refresh {
 	font: inherit;
 	padding: 2px 8px;
 	cursor: pointer;
+	flex-shrink: 0;
 }
 
-.proto-list,
-.proto-events ul {
+.rn-list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
 
-/* A light grey line between rows, a darker one where the date changes. */
-.proto-row {
+/* A light grey line between rows, a darker and thicker one where the date
+   changes (prototype v0.1.1). */
+.rn-row {
 	padding: 5px 6px;
 	cursor: pointer;
 	border-bottom: 1px solid rgba(128, 128, 128, 0.25);
 }
 
-.proto-row.-day-end {
+.rn-row.-day-end {
 	border-bottom: 2px solid rgba(128, 128, 128, 0.65);
 }
 
-.proto-row:hover {
+.rn-row:hover {
 	background-color: var(--joplin-background-color-hover3, rgba(128, 128, 128, 0.15));
 }
 
-.proto-row.-current {
+.rn-row.-current {
 	background-color: var(--joplin-selected-color, rgba(42, 122, 226, 0.25));
 }
 
-.proto-title {
+/* Font sizes from the advanced settings (style attribute of .rn-panel); the
+   fallbacks are the defaults. */
+.rn-title {
+	font-size: var(--title-font-size, 12px);
+}
+
+.rn-title,
+.rn-meta {
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
-.proto-meta {
-	font-size: 0.85em;
+.rn-meta {
+	font-size: var(--date-font-size, 10px);
 	opacity: 0.75;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
 }
 
-.proto-events {
-	margin-top: 12px;
-	padding-top: 8px;
-	border-top: 1px solid var(--joplin-divider-color, rgba(128, 128, 128, 0.4));
+.rn-notebook {
+	font-size: var(--notebook-font-size, 10px);
 }
 
-.proto-events li {
-	font-size: 0.8em;
-	opacity: 0.85;
-	word-break: break-all;
-}
-
-/* v0.1.8: "more notes" message, at the normal font size (it was too small
-   to read as .proto-meta). */
-.proto-more {
+/* "No notes" and "There are more notes": the normal font size (prototype
+   v0.1.8: smaller text was hard to read). */
+.rn-empty,
+.rn-more {
 	margin: 8px 0;
 	opacity: 0.9;
-	white-space: normal;
 }

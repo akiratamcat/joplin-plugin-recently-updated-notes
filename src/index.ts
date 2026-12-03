@@ -2,8 +2,10 @@ import joplin from 'api';
 import { MenuItemLocation, ToastType } from 'api/types';
 import { registerGridView } from './prototype/grid';
 import { log, statusText } from './prototype/log';
-import { registerListPanel } from './prototype/panel';
-import { loadStrings, registerSettings } from './settings';
+import { loadStrings, LIST_KEYS, PANEL_KEYS, registerSettings } from './settings';
+import { ChangeWatcher } from './notes/changeWatcher';
+import { connectChangeTriggers } from './notes/changeTriggers';
+import { createListPanel, ListPanel } from './panelController';
 import { createTestNotes } from './prototype/testNotes';
 
 // Prototype v0.1.0: commands for the checks in docs/03_test/prototype.md.
@@ -12,7 +14,26 @@ joplin.plugins.register({
 	onStart: async function() {
 		const strings = await loadStrings();
 		await registerSettings(strings);
-		const panel = await registerListPanel();
+		// v0.6.0: the production panel (design section 2.1), updated by the
+		// change watcher (section 4.2). The grid is still the prototype's.
+		let panel: ListPanel | null = null;
+		const watcher = new ChangeWatcher({
+			data: joplin.data,
+			listener: async reasons => {
+				log('panel', `update: ${[...reasons].join(', ')}`);
+				if (panel) await panel.update(reasons);
+			},
+			timeRefreshNeeded: () => !!panel && panel.timeRefreshNeeded(),
+			log: text => log('notes', text),
+		});
+		panel = await createListPanel({
+			strings,
+			requestRefresh: reason => watcher.refreshNow(reason),
+			log: text => log('panel', text),
+		});
+		await connectChangeTriggers(watcher, [...LIST_KEYS, ...PANEL_KEYS]);
+		watcher.start();
+		await watcher.refreshNow('manual');
 		const grid = await registerGridView();
 
 		await joplin.commands.register({
@@ -27,7 +48,7 @@ joplin.plugins.register({
 			name: 'recentNotesProtoTogglePanel',
 			label: '[試作] パネルの表示を切り替え',
 			execute: async () => {
-				await panel.toggle();
+				await panel!.toggle();
 			},
 		});
 
@@ -65,7 +86,7 @@ joplin.plugins.register({
 				const text = statusText({
 					'Joplin': version,
 					'isolatePluginWebViews': isolate,
-					...panel.status(),
+					'Events cursor': watcher.cursor() || 'none',
 					...grid.status(),
 				});
 				await joplin.clipboard.writeText(text);

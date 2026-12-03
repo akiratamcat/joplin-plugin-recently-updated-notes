@@ -1,4 +1,4 @@
-import { clampInt, GRID_SPECS, gridStyle, listFilterFrom, MAX_NOTES, settingsFrom } from '../src/settingsSpec';
+import { clampInt, GRID_SPECS, gridStyle, listFilterFrom, MAX_NOTES, PANEL_SPECS, panelStyle, settingsFrom } from '../src/settingsSpec';
 import { stringsFor } from '../src/ui/i18n';
 
 describe('clampInt', () => {
@@ -25,6 +25,7 @@ describe('settingsFrom', () => {
 		expect(s.filterDays).toBe(7);
 		expect(s.dateDisplay).toBe('relative');
 		expect(s.showTodos).toBe(true);
+		expect(s.panel).toEqual({ panelTitleFontSizePx: 12, panelDateFontSizePx: 10, panelNotebookFontSizePx: 10 });
 		expect(s.grid).toEqual({
 			gridCardMinWidth: 300, gridGap: 12, gridThumbHeight: 240, gridThumbScale: 70,
 			gridThumbPaddingY: 12, gridThumbPaddingX: 16, gridExcerptLines: 40, gridExcerptChars: 3000,
@@ -67,6 +68,14 @@ describe('listFilterFrom', () => {
 	});
 });
 
+describe('panelStyle', () => {
+	test('font sizes from the defaults, and out-of-range values clamped', () => {
+		expect(panelStyle(settingsFrom({}).panel)).toBe('--title-font-size: 12px; --date-font-size: 10px; --notebook-font-size: 10px');
+		expect(panelStyle(settingsFrom({ panelTitleFontSizePx: 100, panelDateFontSizePx: 1, panelNotebookFontSizePx: 14 }).panel))
+			.toBe('--title-font-size: 48px; --date-font-size: 8px; --notebook-font-size: 14px');
+	});
+});
+
 describe('gridStyle', () => {
 	test('CSS custom properties from the defaults', () => {
 		const style = gridStyle(settingsFrom({}).grid);
@@ -80,8 +89,8 @@ describe('gridStyle', () => {
 
 describe('setting texts', () => {
 	test('every setting has a label and a description in English and Japanese', () => {
-		const keys = ['maxNotes', 'filterMode', 'filterDays', 'dateDisplay', 'showTodos', ...GRID_SPECS.map(s => s.key)];
-		expect(keys).toHaveLength(18);
+		const keys = ['maxNotes', 'filterMode', 'filterDays', 'dateDisplay', 'showTodos', ...PANEL_SPECS.map(s => s.key), ...GRID_SPECS.map(s => s.key)];
+		expect(keys).toHaveLength(21);
 		for (const locale of ['en', 'ja_JP']) {
 			const s = stringsFor(locale);
 			for (const key of keys) {

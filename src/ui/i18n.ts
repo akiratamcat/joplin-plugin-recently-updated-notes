@@ -26,6 +26,13 @@ export interface Strings {
 	untitled: string;
 	// Relative date under a minute (design section 4.5).
 	justNow: string;
+	// The list panel (design section 2.1).
+	panelHeading: string;
+	// The list was cut at the maximum number of notes.
+	moreNotes: (limit: number) => string;
+	moreNotesWithinDays: (days: number, limit: number) => string;
+	noNotes: string;
+	noNotesWithinDays: (days: number) => string;
 	// Settings (design section 3).
 	settingsSectionDescription: string;
 	// Label and description (without the default) of each setting, by key.
@@ -60,9 +67,19 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 		untitled: t._('(Untitled)'),
 		// TRANSLATORS: Date of a note updated less than a minute ago (other dates are e.g. "5 minutes ago").
 		justNow: t._('Just now'),
+		// TRANSLATORS: Heading of the panel with the list of notes.
+		panelHeading: t._('Recently updated notes'),
+		// TRANSLATORS: Under the list when it was cut. {limit} is the setting "Maximum number of notes".
+		moreNotes: limit => t._('There are more notes (the list stops at the maximum number of notes, {limit}).', { limit: number(limit) }),
+		// TRANSLATORS: Under the list when it was cut. {count} is the setting "Number of days"; {limit} is the setting "Maximum number of notes".
+		moreNotesWithinDays: (days, limit) => t.ngettext('There are more notes updated within {count} day (the list stops at the maximum number of notes, {limit}).', 'There are more notes updated within {count} days (the list stops at the maximum number of notes, {limit}).', days, { count: number(days), limit: number(limit) }),
+		// TRANSLATORS: Shown instead of the list when there is no note.
+		noNotes: t._('No notes.'),
+		// TRANSLATORS: Shown instead of the list when no note was updated within the number of days ({count}, the setting "Number of days").
+		noNotesWithinDays: days => t.ngettext('No notes were updated within {count} day.', 'No notes were updated within {count} days.', days, { count: number(days) }),
 
 		// TRANSLATORS: Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
-		settingsSectionDescription: t._('The settings for the look of the grid are under "Show Advanced Settings".'),
+		settingsSectionDescription: t._('The settings for the font sizes of the panel and the look of the grid are under "Show Advanced Settings".'),
 		settingLabel: {
 			maxNotes: t._('Maximum number of notes'),
 			// TRANSLATORS: Setting: how the notes to show are chosen (the newest ones, or the ones updated within some days).
@@ -71,6 +88,10 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 			// TRANSLATORS: Setting: show dates as "5 minutes ago" or as a date and time.
 			dateDisplay: t._('Date display'),
 			showTodos: t._('Show to-dos'),
+			// TRANSLATORS: The panel settings start with "Panel:" so that they are easy to find among the advanced settings.
+			panelTitleFontSizePx: t._('Panel: font size of the note title (px)'),
+			panelDateFontSizePx: t._('Panel: font size of the date (px)'),
+			panelNotebookFontSizePx: t._('Panel: font size of the notebook (px)'),
 			// TRANSLATORS: The grid settings start with "Grid:" so that they are easy to find among the advanced settings.
 			gridCardMinWidth: t._('Grid: minimum card width (px)'),
 			gridGap: t._('Grid: space between cards (px)'),
@@ -93,6 +114,9 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 			filterDays: t._('Used when notes updated within a number of days are shown: the notes updated in the last N × 24 hours.'),
 			dateDisplay: t._('Dates and times follow the formats set in the General section of Joplin\'s options.'),
 			showTodos: t._('Show to-dos in the list and in the grid, both open and completed ones.'),
+			panelTitleFontSizePx: t._('The size of the note title in the panel\'s list.'),
+			panelDateFontSizePx: t._('The size of the date in the panel\'s list.'),
+			panelNotebookFontSizePx: t._('The size of the notebook name in the panel\'s list.'),
 			gridCardMinWidth: t._('The narrowest a card can be. As many columns as fit at this width are shown, and the remaining width is shared by the cards. A smaller value gives more columns.'),
 			gridGap: t._('The gap between the cards.'),
 			gridThumbHeight: t._('The height of the thumbnail frame. What does not fit is cut off at the bottom.'),

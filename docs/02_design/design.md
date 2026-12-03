@@ -103,7 +103,17 @@ Joplin 本体
 | `dateDisplay` | 日時の表示形式：相対表示 / 絶対表示 | 選択 | 相対表示 |
 | `showTodos` | To-Do を表示する | オン / オフ | オン |
 
-### 3.2 詳細設定（グリッドの見た目、U-22）
+### 3.2 詳細設定（パネルの文字の大きさ U-24、グリッドの見た目 U-22）
+
+Joplin は設定を登録した順に並べるので、パネルの設定を先に登録して詳細設定の最上段に置く（U-24、2026-12-03）。パネルの設定の初期値は、それまでの見た目（Joplin の文字の大きさ 12 px、更新日時とノートブック名はその 0.85 倍）に合わせた。値は `.rn-panel` の `style` に CSS 変数（`--title-font-size` など）として書き、`panel.css` が使う。更新日時とノートブック名の間の「·」は、更新日時と同じ大きさ。
+
+| キー | 項目 | 初期値 | 範囲 |
+| --- | --- | --- | --- |
+| `panelTitleFontSizePx` | パネル：ノート名の文字の大きさ | 12 px | 8〜48 |
+| `panelDateFontSizePx` | パネル：更新日時の文字の大きさ | 10 px | 8〜48 |
+| `panelNotebookFontSizePx` | パネル：ノートブック名の文字の大きさ | 10 px | 8〜48 |
+
+グリッドの設定：
 
 初期値は、利用者が試作で調整して要件 F-7 に書いた値（2026-12-02）。各項目の説明に、初期値と範囲を書き添える。
 
@@ -148,6 +158,7 @@ Joplin 本体
 | いま開いているノートの切り替え | `joplin.workspace.onNoteSelectionChange` | 強調表示を切り替える（F-5） |
 | 時間の経過 | 1 分ごと | 日数で絞っているときに条件から外れたノートを外す（F-1）。相対表示のときに「5 分前」などを書き直す（F-4） |
 | 設定の変更 | `joplin.settings.onChange` | 件数、絞り込み、表示形式、見た目を反映する |
+| Joplin の日付と時刻の形式の変更 | 3 秒ごとに `joplin.settings.globalValue` で読み、前回と比べる | `joplin.settings.onChange` はプラグイン自身の設定しか知らせない（`JoplinSettings.onChange` がキーの接頭辞で絞っている。段階 5 の確認で分かった、2026-12-03） |
 
 - きっかけは 300 ms 待ってからまとめて 1 回にする。描いている間に次のきっかけが来たら、描き終わってからもう 1 回だけ描く（試作のパネルと同じ）。
 - パネルが隠れていて、グリッドも表示していないときは、一覧を描かない。印だけ付けておき、次に表示したときに描く。3 秒ごとの `events` の確認は続ける（表示したときにすぐ最新にできるように）。
@@ -211,6 +222,7 @@ Note History Diff の `editorViewController.ts`（1.2.1）の仕組みを使う�
 | `src/panelController.ts` | パネルの作成、描画、操作の受け取り | `joplin.views.panels` |
 | `src/gridController.ts` | エディタビューの登録と開け閉め（4.4）、グリッドの描画 | `joplin.views.editors`、`showEditorPlugin` コマンド |
 | `src/ui/listView.ts`、`src/ui/gridView.ts` | パネルとグリッドの HTML を組み立てる。Joplin の API には触れない | ― |
+| `src/ui/html.ts` | HTML のエスケープ。`listView.ts` と `gridView.ts` で使う（段階 5 で分けた） | ― |
 | `src/ui/dateFormat.ts` | 絶対表示（Note History Diff から）と相対表示（4.5） | ― |
 | `src/ui/i18n.ts`、`src/i18n/gettext.ts`、`locales/*.po` | 翻訳（Note History Diff と同じ仕組み） | `joplin.settings`（`locale`） |
 | `src/webview/panel.js`・`panel.css` | パネルの webview。クリックを本体へ伝える | `webviewApi.postMessage` |
