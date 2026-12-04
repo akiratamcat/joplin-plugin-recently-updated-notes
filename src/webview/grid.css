@@ -15,7 +15,10 @@ body {
 	font-family: var(--joplin-font-family);
 	font-size: var(--joplin-font-size);
 	color: var(--joplin-color);
-	background-color: var(--joplin-background-color);
+	/* Colors from the advanced settings (U-27); the fallbacks are the
+	   defaults. The header shares this background; the cards keep the
+	   editor's background, so that they stand out. */
+	background-color: var(--grid-background-color, var(--joplin-background-color3));
 	min-height: 100%;
 }
 
@@ -69,7 +72,7 @@ body {
 }
 
 .rg-card {
-	border: 1px solid var(--joplin-divider-color, rgba(128, 128, 128, 0.4));
+	border: 1px solid var(--card-border-color, var(--joplin-divider-color));
 	border-radius: 6px;
 	overflow: hidden;
 	cursor: pointer;
@@ -94,10 +97,11 @@ body {
 	background-color: var(--joplin-background-color-hover3, rgba(128, 128, 128, 0.18));
 }
 
-/* The note shown now: a thick frame in the text color (dark in the light
-   theme, light in the dark theme). */
+/* The note shown now: a thick frame, by default in the text color (dark in
+   the light theme, light in the dark theme). The hover frame stays in the
+   text color (U-27). */
 .rg-card.-current {
-	border: 3px solid var(--joplin-color);
+	border: 3px solid var(--current-border-color, var(--joplin-color));
 }
 
 /* The thumbnail: the rendered note shrunk to --thumb-scale of its size, cut

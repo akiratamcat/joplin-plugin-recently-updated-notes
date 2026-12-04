@@ -89,6 +89,7 @@ export async function createListPanel(options: PanelOptions): Promise<ListPanel>
 			dateFormat,
 			now,
 			fontSizes: settings.panel,
+			colors: settings.panelColors,
 		}, strings));
 		log(`panel drawn: ${notes.length} notes${more ? ' (more)' : ''}, dates ${settings.dateDisplay}, filter ${settings.filterMode}`);
 	};

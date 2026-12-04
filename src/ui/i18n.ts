@@ -53,6 +53,8 @@ export interface Strings {
 	on: string;
 	defaultNumber: (unit: ValueUnit, value: number, min: number, max: number) => string;
 	defaultChoice: (choice: string) => string;
+	colorDescription: string;
+	defaultColor: (value: string) => string;
 }
 
 export function stringsFor(joplinLocale: string | null | undefined): Strings {
@@ -127,6 +129,16 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 			gridMetaOpacity: t._('Grid: strength of the date and notebook (%)'),
 			gridCaptionLineHeight: t._('Grid: line spacing of the text under the thumbnail (%)'),
 			gridCaptionPadding: t._('Grid: padding around the text under the thumbnail (px)'),
+			panelBackgroundColor: t._('Panel: background color'),
+			// TRANSLATORS: Setting: the background of the row of the note open in the editor.
+			panelCurrentBackgroundColor: t._('Panel: background color of the note shown now'),
+			// TRANSLATORS: Setting: the background of the row the mouse pointer is over.
+			panelHoverBackgroundColor: t._('Panel: background color under the mouse pointer'),
+			gridBackgroundColor: t._('Grid: background color'),
+			// TRANSLATORS: Setting: the color of the line around each card (a note) in the grid.
+			gridCardBorderColor: t._('Grid: frame color of the cards'),
+			// TRANSLATORS: Setting: the color of the line around the card of the note open in the editor.
+			gridCurrentBorderColor: t._('Grid: frame color of the note shown now'),
 		},
 		settingDescription: {
 			maxNotes: t._('The most notes shown in the panel\'s list and in the grid.'),
@@ -151,6 +163,10 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 			gridCaptionLineHeight: t._('The height of each line (CSS line-height), relative to the font size. The font size does not change: a larger value adds space between the lines.'),
 			gridCaptionPadding: t._('The space around the note title, the date and the notebook name.'),
 		},
+		// TRANSLATORS: Description of every color setting. Keep "var(--joplin-divider-color)" and "#888888" as they are.
+		colorDescription: t._('A CSS color: one of Joplin\'s theme colors such as var(--joplin-divider-color), or a color such as #888888. Leave it empty for the default.'),
+		// TRANSLATORS: End of the description of a color setting. {value} is a CSS color such as var(--joplin-color); no period after it, so that it can be copied.
+		defaultColor: value => t._('Default: {value}', { value }),
 		// TRANSLATORS: Choice of the setting "Notes to show".
 		filterModeCount: t._('The newest notes, up to the maximum number'),
 		// TRANSLATORS: Choice of the setting "Notes to show".

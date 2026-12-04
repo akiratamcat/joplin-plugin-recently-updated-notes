@@ -5,7 +5,7 @@ import { log } from './log';
 import { ChangeWatcher } from './notes/changeWatcher';
 import { connectChangeTriggers } from './notes/changeTriggers';
 import { createListPanel, ListPanel } from './panelController';
-import { GRID_KEYS, loadStrings, LIST_KEYS, PANEL_KEYS, registerSettings } from './settings';
+import { GRID_COLOR_KEYS, GRID_KEYS, loadStrings, LIST_KEYS, PANEL_COLOR_KEYS, PANEL_KEYS, registerSettings } from './settings';
 
 // Starts the plugin (design section 5): the settings, the list panel (2.1),
 // the grid (2.2), the change watcher that updates both (4.2), and the entry
@@ -46,7 +46,7 @@ joplin.plugins.register({
 			log: text => log('panel', text),
 		});
 		grid = await registerGrid({ strings, log: text => log('grid', text) });
-		await connectChangeTriggers(watcher, [...LIST_KEYS, ...PANEL_KEYS, ...GRID_KEYS]);
+		await connectChangeTriggers(watcher, [...LIST_KEYS, ...PANEL_KEYS, ...PANEL_COLOR_KEYS, ...GRID_KEYS, ...GRID_COLOR_KEYS]);
 		watcher.start();
 		await watcher.refreshNow('manual');
 

@@ -2,7 +2,7 @@ import { displayTitle, Folder, folderPath, RecentNote } from '../notes/noteSourc
 import { calendarDaysBetween, DateDisplay, DateTimeFormat, formatNoteDate } from './dateFormat';
 import { escapeHtml } from './html';
 import { Strings } from './i18n';
-import { PanelValues, panelStyle } from '../settingsSpec';
+import { ColorValues, PanelValues, panelStyle } from '../settingsSpec';
 
 // Builds the HTML of the list panel (design section 2.1). Does not use the
 // Joplin API, so that it can be tested with jest. The page's script
@@ -23,6 +23,7 @@ export interface ListInput {
 	now: number;
 	// The font sizes (advanced settings).
 	fontSizes: PanelValues;
+	colors: ColorValues;
 }
 
 const PATH_SEPARATOR = ' > ';
@@ -68,7 +69,7 @@ export function listHtml(input: ListInput, strings: Strings): string {
 		const text = input.days !== null ? strings.moreNotesWithinDays(input.days, input.limit) : strings.moreNotes(input.limit);
 		more = `<div class="rn-more">${escapeHtml(text)}</div>`;
 	}
-	return `<div class="rn-panel" style="${escapeHtml(panelStyle(input.fontSizes))}">`
+	return `<div class="rn-panel" style="${escapeHtml(panelStyle(input.fontSizes, input.colors))}">`
 		+ '<div class="rn-header">'
 		+ `<span class="rn-heading">${escapeHtml(strings.panelHeading)}</span>`
 		+ `<button class="rn-refresh" data-action="refresh"${attribute('title', strings.refresh)}>${escapeHtml(strings.refresh)}</button>`

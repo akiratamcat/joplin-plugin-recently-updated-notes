@@ -1,4 +1,5 @@
 import { Folder, RecentNote } from '../../src/notes/noteSource';
+import { settingsFrom } from '../../src/settingsSpec';
 import { stringsFor } from '../../src/ui/i18n';
 import { ListInput, listHtml, todoMark } from '../../src/ui/listView';
 
@@ -29,6 +30,7 @@ function input(extra: Partial<ListInput> = {}): ListInput {
 		dateFormat: { date: 'YYYY-MM-DD', time: 'HH:mm' },
 		now: NOW,
 		fontSizes: { panelTitleFontSizePx: 12, panelDateFontSizePx: 10, panelNotebookFontSizePx: 10 },
+		colors: settingsFrom({}).panelColors,
 		...extra,
 	};
 }
@@ -104,7 +106,7 @@ describe('listHtml', () => {
 
 	test('font sizes on the panel', () => {
 		const html = listHtml(input({ fontSizes: { panelTitleFontSizePx: 16, panelDateFontSizePx: 11, panelNotebookFontSizePx: 13 } }), en);
-		expect(html).toContain('<div class="rn-panel" style="--title-font-size: 16px; --date-font-size: 11px; --notebook-font-size: 13px">');
+		expect(html).toContain('<div class="rn-panel" style="--title-font-size: 16px; --date-font-size: 11px; --notebook-font-size: 13px; --panel-background-color: var(--joplin-background-color); ');
 	});
 
 	test('no notes', () => {

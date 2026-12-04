@@ -9,7 +9,8 @@
 	font-family: var(--joplin-font-family);
 	font-size: var(--joplin-font-size);
 	color: var(--joplin-color);
-	background-color: var(--joplin-background-color);
+	/* Colors from the advanced settings (U-27); the fallbacks are the defaults. */
+	background-color: var(--panel-background-color, var(--joplin-background-color));
 }
 
 .rn-header {
@@ -56,11 +57,11 @@
 }
 
 .rn-row:hover {
-	background-color: var(--joplin-background-color-hover3, rgba(128, 128, 128, 0.15));
+	background-color: var(--hover-background-color, var(--joplin-background-color-hover3));
 }
 
 .rn-row.-current {
-	background-color: var(--joplin-selected-color, rgba(42, 122, 226, 0.25));
+	background-color: var(--current-background-color, var(--joplin-selected-color));
 }
 
 /* Font sizes from the advanced settings (style attribute of .rn-panel); the

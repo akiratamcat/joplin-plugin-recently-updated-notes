@@ -44,6 +44,25 @@ export const PANEL_SPECS: PanelSpec[] = [
 
 export const PANEL_KEYS = PANEL_SPECS.map(s => s.key);
 
+// Advanced settings: colors (U-27). A value is a CSS color, usually one of
+// Joplin's theme colors such as var(--joplin-color). The defaults are the
+// colors used before (v0.7.0), except the grid's background: the background
+// of Joplin's options (var(--joplin-background-color3)), so that the cards
+// stand out. `cssVar` is the CSS custom property set on the root element.
+export interface ColorSpec {
+	key: string;
+	value: string;
+	cssVar: string;
+}
+
+export const PANEL_COLOR_SPECS: ColorSpec[] = [
+	{ key: 'panelBackgroundColor', value: 'var(--joplin-background-color)', cssVar: '--panel-background-color' },
+	{ key: 'panelCurrentBackgroundColor', value: 'var(--joplin-selected-color)', cssVar: '--current-background-color' },
+	{ key: 'panelHoverBackgroundColor', value: 'var(--joplin-background-color-hover3)', cssVar: '--hover-background-color' },
+];
+
+export const PANEL_COLOR_KEYS = PANEL_COLOR_SPECS.map(s => s.key);
+
 // Advanced settings: the look of the grid (U-22). Defaults as tuned by the
 // user in the prototype (requirements F-7, 2026-12-02).
 export type GridUnit = 'px' | 'percent' | 'lines' | 'chars';
@@ -69,6 +88,14 @@ export const GRID_SPECS: GridSpec[] = [
 ];
 
 export const GRID_KEYS = GRID_SPECS.map(s => s.key);
+
+export const GRID_COLOR_SPECS: ColorSpec[] = [
+	{ key: 'gridBackgroundColor', value: 'var(--joplin-background-color3)', cssVar: '--grid-background-color' },
+	{ key: 'gridCardBorderColor', value: 'var(--joplin-divider-color)', cssVar: '--card-border-color' },
+	{ key: 'gridCurrentBorderColor', value: 'var(--joplin-color)', cssVar: '--current-border-color' },
+];
+
+export const GRID_COLOR_KEYS = GRID_COLOR_SPECS.map(s => s.key);
 // Settings that change which notes are listed or how they are shown.
 export const LIST_KEYS = [MAX_NOTES.key, FILTER_MODE_KEY, FILTER_DAYS.key, DATE_DISPLAY_KEY, SHOW_TODOS_KEY];
 // Grid settings that change the thumbnails' content (the rest only change CSS).
@@ -76,6 +103,7 @@ export const EXCERPT_KEYS = ['gridExcerptLines', 'gridExcerptChars'];
 
 export type GridValues = Record<string, number>;
 export type PanelValues = Record<string, number>;
+export type ColorValues = Record<string, string>;
 
 export interface Settings {
 	maxNotes: number;
@@ -84,7 +112,9 @@ export interface Settings {
 	dateDisplay: DateDisplay;
 	showTodos: boolean;
 	panel: PanelValues;
+	panelColors: ColorValues;
 	grid: GridValues;
+	gridColors: ColorValues;
 }
 
 // A value out of range (or not a number) becomes the nearest limit (or the default).
@@ -92,6 +122,30 @@ export function clampInt(spec: IntSpec, value: unknown): number {
 	const n = typeof value === 'number' ? value : Number(value);
 	if (value === null || value === undefined || value === '' || !isFinite(n)) return spec.value;
 	return Math.min(spec.maximum, Math.max(spec.minimum, Math.round(n)));
+}
+
+// The longest color value used; longer ones are taken as mistakes.
+const MAX_COLOR_LENGTH = 200;
+
+// A color value as typed by the user, or the default when it is empty, too
+// long or has characters that could add other CSS or leave the style
+// attribute (U-27). A value that is not a color is not caught here: the
+// browser ignores it (the frame then takes the text color, the background
+// becomes transparent).
+export function colorValue(spec: ColorSpec, value: unknown): string {
+	const text = typeof value === 'string' ? value.trim() : '';
+	if (!text || text.length > MAX_COLOR_LENGTH || /[;{}<>"'\\\n\r]/.test(text)) return spec.value;
+	return text;
+}
+
+function colorsFrom(specs: ColorSpec[], raw: Record<string, unknown>): ColorValues {
+	const colors: ColorValues = {};
+	for (const spec of specs) colors[spec.key] = colorValue(spec, raw[spec.key]);
+	return colors;
+}
+
+function colorStyle(specs: ColorSpec[], colors: ColorValues): string[] {
+	return specs.map(spec => `${spec.cssVar}: ${colors[spec.key] || spec.value}`);
 }
 
 // The settings from raw values (as read from Joplin; missing ones use the defaults).
@@ -107,7 +161,9 @@ export function settingsFrom(raw: Record<string, unknown>): Settings {
 		dateDisplay: raw[DATE_DISPLAY_KEY] === 'absolute' ? 'absolute' : raw[DATE_DISPLAY_KEY] === 'relative' ? 'relative' : DATE_DISPLAY_DEFAULT,
 		showTodos: typeof raw[SHOW_TODOS_KEY] === 'boolean' ? raw[SHOW_TODOS_KEY] as boolean : SHOW_TODOS_DEFAULT,
 		panel,
+		panelColors: colorsFrom(PANEL_COLOR_SPECS, raw),
 		grid,
+		gridColors: colorsFrom(GRID_COLOR_SPECS, raw),
 	};
 }
 
@@ -135,16 +191,17 @@ export function listFilterFrom(settings: Settings, now: number): ListFilter {
 }
 
 // CSS custom properties for panel.css, set on the panel's root element.
-export function panelStyle(p: PanelValues): string {
+export function panelStyle(p: PanelValues, colors: ColorValues): string {
 	return [
 		`--title-font-size: ${p.panelTitleFontSizePx}px`,
 		`--date-font-size: ${p.panelDateFontSizePx}px`,
 		`--notebook-font-size: ${p.panelNotebookFontSizePx}px`,
+		...colorStyle(PANEL_COLOR_SPECS, colors),
 	].join('; ');
 }
 
 // CSS custom properties for grid.css, set on the grid's root element.
-export function gridStyle(g: GridValues): string {
+export function gridStyle(g: GridValues, colors: ColorValues): string {
 	return [
 		`--card-min-width: ${g.gridCardMinWidth}px`,
 		`--grid-gap: ${g.gridGap}px`,
@@ -156,5 +213,6 @@ export function gridStyle(g: GridValues): string {
 		`--meta-opacity: ${g.gridMetaOpacity / 100}`,
 		`--caption-line-height: ${g.gridCaptionLineHeight / 100}`,
 		`--caption-padding: ${g.gridCaptionPadding}px`,
+		...colorStyle(GRID_COLOR_SPECS, colors),
 	].join('; ');
 }

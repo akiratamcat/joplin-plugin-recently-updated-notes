@@ -8,325 +8,363 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/ui/i18n.ts:102
+#: src/ui/i18n.ts:101
+#. Message when the grid is asked for just after Joplin started, before it is ready.
+msgid "The grid is not ready yet. Wait a moment and try again."
+msgstr "グリッドの準備ができていません。少し待ってから、もう一度試してください。"
+
+#: src/ui/i18n.ts:104
 #. Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
 msgid "The settings for the font sizes of the panel and the look of the grid are under \"Show Advanced Settings\"."
 msgstr "パネルの文字の大きさとグリッドの見た目の設定は「詳細設定を表示」の中にあります。"
 
-#: src/ui/i18n.ts:104
+#: src/ui/i18n.ts:106
 msgid "Maximum number of notes"
 msgstr "最大表示件数"
 
-#: src/ui/i18n.ts:106
+#: src/ui/i18n.ts:108
 #. Setting: how the notes to show are chosen (the newest ones, or the ones updated within some days).
 msgid "Notes to show"
 msgstr "絞り込み方"
 
-#: src/ui/i18n.ts:107
+#: src/ui/i18n.ts:109
 msgid "Number of days"
 msgstr "日数"
 
-#: src/ui/i18n.ts:109
+#: src/ui/i18n.ts:111
 #. Setting: show dates as "5 minutes ago" or as a date and time.
 msgid "Date display"
 msgstr "日時の表示形式"
 
-#: src/ui/i18n.ts:110
+#: src/ui/i18n.ts:112
 msgid "Show to-dos"
 msgstr "To-Do を表示する"
 
-#: src/ui/i18n.ts:112
+#: src/ui/i18n.ts:114
 #. The panel settings start with "Panel:" so that they are easy to find among the advanced settings.
 msgid "Panel: font size of the note title (px)"
 msgstr "パネル：ノート名の文字の大きさ（px）"
 
-#: src/ui/i18n.ts:113
+#: src/ui/i18n.ts:115
 msgid "Panel: font size of the date (px)"
 msgstr "パネル：更新日時の文字の大きさ（px）"
 
-#: src/ui/i18n.ts:114
+#: src/ui/i18n.ts:116
 msgid "Panel: font size of the notebook (px)"
 msgstr "パネル：ノートブック名の文字の大きさ（px）"
 
-#: src/ui/i18n.ts:116
+#: src/ui/i18n.ts:118
 #. The grid settings start with "Grid:" so that they are easy to find among the advanced settings.
 msgid "Grid: minimum card width (px)"
 msgstr "グリッド：カードの最小の幅（px）"
 
-#: src/ui/i18n.ts:117
+#: src/ui/i18n.ts:119
 msgid "Grid: space between cards (px)"
 msgstr "グリッド：カードの間隔（px）"
 
-#: src/ui/i18n.ts:118
+#: src/ui/i18n.ts:120
 msgid "Grid: thumbnail height (px)"
 msgstr "グリッド：サムネイルの高さ（px）"
 
-#: src/ui/i18n.ts:119
+#: src/ui/i18n.ts:121
 msgid "Grid: thumbnail scale (%)"
 msgstr "グリッド：サムネイルの縮小率（%）"
 
-#: src/ui/i18n.ts:120
+#: src/ui/i18n.ts:122
 msgid "Grid: thumbnail padding at the top and bottom (px)"
 msgstr "グリッド：サムネイルの上下の余白（px）"
 
-#: src/ui/i18n.ts:121
+#: src/ui/i18n.ts:123
 msgid "Grid: thumbnail padding on the left and right (px)"
 msgstr "グリッド：サムネイルの左右の余白（px）"
 
-#: src/ui/i18n.ts:122
+#: src/ui/i18n.ts:124
 msgid "Grid: lines drawn in a thumbnail"
 msgstr "グリッド：サムネイルに描く行数"
 
-#: src/ui/i18n.ts:123
+#: src/ui/i18n.ts:125
 msgid "Grid: characters drawn in a thumbnail"
 msgstr "グリッド：サムネイルに描く文字数"
 
-#: src/ui/i18n.ts:125
+#: src/ui/i18n.ts:127
 #. The text under each thumbnail: the note title, then the date and the notebook name.
 msgid "Grid: font size of the note title (px)"
 msgstr "グリッド：ノート名の文字の大きさ（px）"
 
-#: src/ui/i18n.ts:126
+#: src/ui/i18n.ts:128
 msgid "Grid: font size of the date and notebook (px)"
 msgstr "グリッド：更新日時とノートブック名の文字の大きさ（px）"
 
-#: src/ui/i18n.ts:127
+#: src/ui/i18n.ts:129
 msgid "Grid: strength of the date and notebook (%)"
 msgstr "グリッド：更新日時とノートブック名の濃さ（%）"
 
-#: src/ui/i18n.ts:128
+#: src/ui/i18n.ts:130
 msgid "Grid: line spacing of the text under the thumbnail (%)"
 msgstr "グリッド：カードの下の文字の行の間隔（%）"
 
-#: src/ui/i18n.ts:129
+#: src/ui/i18n.ts:131
 msgid "Grid: padding around the text under the thumbnail (px)"
 msgstr "グリッド：カードの下の文字のまわりの余白（px）"
 
 #: src/ui/i18n.ts:132
+msgid "Panel: background color"
+msgstr "パネル：背景色"
+
+#: src/ui/i18n.ts:134
+#. Setting: the background of the row of the note open in the editor.
+msgid "Panel: background color of the note shown now"
+msgstr "パネル：表示中のノートの背景色"
+
+#: src/ui/i18n.ts:136
+#. Setting: the background of the row the mouse pointer is over.
+msgid "Panel: background color under the mouse pointer"
+msgstr "パネル：マウスポインターを重ねた行の背景色"
+
+#: src/ui/i18n.ts:137
+msgid "Grid: background color"
+msgstr "グリッド：背景色"
+
+#: src/ui/i18n.ts:139
+#. Setting: the color of the line around each card (a note) in the grid.
+msgid "Grid: frame color of the cards"
+msgstr "グリッド：カードの枠線の色"
+
+#: src/ui/i18n.ts:141
+#. Setting: the color of the line around the card of the note open in the editor.
+msgid "Grid: frame color of the note shown now"
+msgstr "グリッド：表示中のノートのカードの枠線の色"
+
+#: src/ui/i18n.ts:144
 msgid "The most notes shown in the panel's list and in the grid."
 msgstr "パネルの一覧とグリッドに表示するノートの数の上限です。"
 
-#: src/ui/i18n.ts:133
+#: src/ui/i18n.ts:145
 msgid "Either way, no more notes than the maximum number are shown."
 msgstr "どちらの場合も、最大表示件数を超えては表示しません。"
 
-#: src/ui/i18n.ts:134
+#: src/ui/i18n.ts:146
 msgid "Used when notes updated within a number of days are shown: the notes updated in the last N × 24 hours."
 msgstr "「指定した日数以内に更新したノート」のときに使います。いまから N × 24 時間以内に更新したノートを表示します。"
 
-#: src/ui/i18n.ts:135
+#: src/ui/i18n.ts:147
 msgid "Dates and times follow the formats set in the General section of Joplin's options."
 msgstr "日付と時刻は、Joplin のオプションの「一般」で設定した形式で表示します。"
 
-#: src/ui/i18n.ts:136
+#: src/ui/i18n.ts:148
 msgid "Show to-dos in the list and in the grid, both open and completed ones."
 msgstr "一覧とグリッドに To-Do を表示します。未完了と完了の両方が対象です。"
 
-#: src/ui/i18n.ts:137
+#: src/ui/i18n.ts:149
 msgid "The size of the note title in the panel's list."
 msgstr "パネルの一覧のノート名の文字の大きさです。"
 
-#: src/ui/i18n.ts:138
+#: src/ui/i18n.ts:150
 msgid "The size of the date in the panel's list."
 msgstr "パネルの一覧の更新日時の文字の大きさです。"
 
-#: src/ui/i18n.ts:139
+#: src/ui/i18n.ts:151
 msgid "The size of the notebook name in the panel's list."
 msgstr "パネルの一覧のノートブック名の文字の大きさです。"
 
-#: src/ui/i18n.ts:140
+#: src/ui/i18n.ts:152
 msgid "The narrowest a card can be. As many columns as fit at this width are shown, and the remaining width is shared by the cards. A smaller value gives more columns."
 msgstr "カードの幅の下限です。この幅のカードが入るだけ列を並べ、余った幅はカードに分けます。小さくすると列が増えます。"
 
-#: src/ui/i18n.ts:141
+#: src/ui/i18n.ts:153
 msgid "The gap between the cards."
 msgstr "カードとカードの間のすき間です。"
 
-#: src/ui/i18n.ts:142
+#: src/ui/i18n.ts:154
 msgid "The height of the thumbnail frame. What does not fit is cut off at the bottom."
 msgstr "サムネイルの枠の高さです。入りきらない部分は下で切れます。"
 
-#: src/ui/i18n.ts:143
+#: src/ui/i18n.ts:155
 msgid "How much the note is shrunk after it is drawn. The note is drawn at the card width divided by this scale. A larger value shows the content larger in the same frame, with fewer characters per line."
 msgstr "ノートを描いてから縮める割合です。ノートは「カードの幅 ÷ 縮小率」の幅で描かれます。大きくすると、枠の大きさは同じまま中身が大きく見え、1 行に入る文字は少なくなります。"
 
-#: src/ui/i18n.ts:144
+#: src/ui/i18n.ts:156
 msgid "The space inside the thumbnail above and below the note, before it is shrunk."
 msgstr "サムネイルの中の上下の余白です（縮める前の大きさ）。"
 
-#: src/ui/i18n.ts:145
+#: src/ui/i18n.ts:157
 msgid "The space inside the thumbnail on the left and right of the note, before it is shrunk."
 msgstr "サムネイルの中の左右の余白です（縮める前の大きさ）。"
 
-#: src/ui/i18n.ts:146
+#: src/ui/i18n.ts:158
 msgid "The most lines from the start of the note drawn in a thumbnail (Markdown notes). More lines take longer to draw."
 msgstr "サムネイルに描く本文の冒頭の行数の上限です（Markdown のノート）。多くすると描画に時間がかかります。"
 
-#: src/ui/i18n.ts:147
+#: src/ui/i18n.ts:159
 msgid "The most characters from the start of the note drawn in a thumbnail. HTML notes get up to twice as many. More characters take longer to draw."
 msgstr "サムネイルに描く本文の冒頭の文字数の上限です。HTML 形式のノートは、この 2 倍までです。多くすると描画に時間がかかります。"
 
-#: src/ui/i18n.ts:148
+#: src/ui/i18n.ts:160
 msgid "The size of the note title under the thumbnail."
 msgstr "カードの下のノート名の文字の大きさです。"
 
-#: src/ui/i18n.ts:149
+#: src/ui/i18n.ts:161
 msgid "The size of the date and the notebook name under the thumbnail."
 msgstr "カードの下の更新日時とノートブック名の文字の大きさです。"
 
-#: src/ui/i18n.ts:150
+#: src/ui/i18n.ts:162
 msgid "100 is as strong as the note title. A smaller value is fainter."
 msgstr "100 で、ノート名と同じ濃さです。小さくすると薄くなります。"
 
-#: src/ui/i18n.ts:151
+#: src/ui/i18n.ts:163
 msgid "The height of each line (CSS line-height), relative to the font size. The font size does not change: a larger value adds space between the lines."
 msgstr "ノート名、更新日時、ノートブック名の 1 行が縦に占める幅（CSS の line-height）で、文字の大きさに対する割合です。文字の大きさは変わらず、大きくすると行と行の間が広がります。"
 
-#: src/ui/i18n.ts:152
+#: src/ui/i18n.ts:164
 msgid "The space around the note title, the date and the notebook name."
 msgstr "ノート名、更新日時、ノートブック名のまわりの余白です。"
 
-#: src/ui/i18n.ts:155
+#: src/ui/i18n.ts:167
+#. Description of every color setting. Keep "var(--joplin-divider-color)" and "#888888" as they are.
+msgid "A CSS color: one of Joplin's theme colors such as var(--joplin-divider-color), or a color such as #888888. Leave it empty for the default."
+msgstr "CSS の色です。var(--joplin-divider-color) のような Joplin のテーマの色か、#888888 のような色を書きます。空にすると初期値になります。"
+
+#: src/ui/i18n.ts:169
+#. End of the description of a color setting. {value} is a CSS color such as var(--joplin-color); no period after it, so that it can be copied.
+msgid "Default: {value}"
+msgstr "初期値：{value}"
+
+#: src/ui/i18n.ts:171
 #. Choice of the setting "Notes to show".
 msgid "The newest notes, up to the maximum number"
 msgstr "新しい順に最大表示件数まで"
 
-#: src/ui/i18n.ts:157
+#: src/ui/i18n.ts:173
 #. Choice of the setting "Notes to show".
 msgid "Notes updated within the number of days (up to the maximum number)"
 msgstr "更新日時が指定した日数以内（最大表示件数まで）"
 
-#: src/ui/i18n.ts:159
+#: src/ui/i18n.ts:175
 #. Choice of the setting "Date display", e.g. "5 minutes ago".
 msgid "Relative (5 minutes ago)"
 msgstr "相対表示（5 分前）"
 
-#: src/ui/i18n.ts:161
+#: src/ui/i18n.ts:177
 #. Choice of the setting "Date display".
 msgid "Date and time"
 msgstr "絶対表示（日付と時刻）"
 
-#: src/ui/i18n.ts:163
+#: src/ui/i18n.ts:179
 #. The default of an on/off setting (checked).
 msgid "On"
 msgstr "オン"
 
-#: src/ui/i18n.ts:168
+#: src/ui/i18n.ts:184
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} px (from {min} to {max})."
 msgstr "初期値：{value} px（{min}〜{max}）"
 
-#: src/ui/i18n.ts:170
+#: src/ui/i18n.ts:186
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value}% (from {min} to {max})."
 msgstr "初期値：{value} %（{min}〜{max}）"
 
-#: src/ui/i18n.ts:172
+#: src/ui/i18n.ts:188
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} lines (from {min} to {max})."
 msgstr "初期値：{value} 行（{min}〜{max}）"
 
-#: src/ui/i18n.ts:174
+#: src/ui/i18n.ts:190
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} characters (from {min} to {max})."
 msgstr "初期値：{value} 文字（{min}〜{max}）"
 
-#: src/ui/i18n.ts:176
+#: src/ui/i18n.ts:192
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} notes (from {min} to {max})."
 msgstr "初期値：{value} 件（{min}〜{max}）"
 
-#: src/ui/i18n.ts:178
+#: src/ui/i18n.ts:194
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} days (from {min} to {max})."
 msgstr "初期値：{value} 日（{min}〜{max}）"
 
-#: src/ui/i18n.ts:182
+#: src/ui/i18n.ts:198
 #. End of a setting's description. {choice} is the default choice or "On".
 msgid "Default: {choice}."
 msgstr "初期値：{choice}"
 
-#: src/ui/i18n.ts:69
+#: src/ui/i18n.ts:71
 #. Command (menu item, toolbar button): shows the notes as cards with thumbnails in the editor area.
 msgid "Show recently updated notes as a grid"
 msgstr "最近更新したノートをグリッドで表示"
 
-#: src/ui/i18n.ts:71
+#: src/ui/i18n.ts:73
 #. Command (menu item): shows or hides the panel with the list of notes.
 msgid "Toggle the recently updated notes panel"
 msgstr "最近更新したノートのパネルを切り替え"
 
-#: src/ui/i18n.ts:72
+#: src/ui/i18n.ts:74
 msgid "Refresh"
 msgstr "更新"
 
-#: src/ui/i18n.ts:73
+#: src/ui/i18n.ts:75
 msgid "Close"
 msgstr "閉じる"
 
-#: src/ui/i18n.ts:75
+#: src/ui/i18n.ts:77
 #. Shown instead of the title of a note that has no title.
 msgid "(Untitled)"
 msgstr "（無題）"
 
-#: src/ui/i18n.ts:77
+#: src/ui/i18n.ts:79
 #. Date of a note updated less than a minute ago (other dates are e.g. "5 minutes ago").
 msgid "Just now"
 msgstr "たった今"
 
-#: src/ui/i18n.ts:79
+#: src/ui/i18n.ts:81
 #. Heading of the panel with the list of notes.
 msgid "Recently updated notes"
 msgstr "最近更新したノート"
 
-#: src/ui/i18n.ts:81
+#: src/ui/i18n.ts:83
 #. Under the list when it was cut. {limit} is the setting "Maximum number of notes".
 msgid "There are more notes (the list stops at the maximum number of notes, {limit})."
 msgstr "ほかにもノートがあります（最大表示件数 {limit} 件で切っています）"
 
-#: src/ui/i18n.ts:83
+#: src/ui/i18n.ts:85
 #. Under the list when it was cut. {count} is the setting "Number of days"; {limit} is the setting "Maximum number of notes".
 msgid "There are more notes updated within {count} day (the list stops at the maximum number of notes, {limit})."
 msgid_plural "There are more notes updated within {count} days (the list stops at the maximum number of notes, {limit})."
 msgstr[0] "ほかにも {count} 日以内に更新したノートがあります（最大表示件数 {limit} 件で切っています）"
 
-#: src/ui/i18n.ts:85
+#: src/ui/i18n.ts:87
 #. Shown instead of the list when there is no note.
 msgid "No notes."
 msgstr "ノートがありません"
 
-#: src/ui/i18n.ts:87
+#: src/ui/i18n.ts:89
 #. Shown instead of the list when no note was updated within the number of days ({count}, the setting "Number of days").
 msgid "No notes were updated within {count} day."
 msgid_plural "No notes were updated within {count} days."
 msgstr[0] "{count} 日以内に更新したノートはありません"
 
-#: src/ui/i18n.ts:89
+#: src/ui/i18n.ts:91
 #. Shown in the thumbnail of a note whose body is empty.
 msgid "(No content)"
 msgstr "（本文なし）"
 
-#: src/ui/i18n.ts:91
+#: src/ui/i18n.ts:93
 #. Shown in the grid while it is being drawn.
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: src/ui/i18n.ts:93
+#: src/ui/i18n.ts:95
 #. Shown in the grid when the notes could not be read. {error} is the error message (English).
 msgid "The notes could not be shown: {error}"
 msgstr "ノートを表示できませんでした：{error}"
 
-#: src/ui/i18n.ts:95
+#: src/ui/i18n.ts:97
 #. Message when the grid is asked for while no note is selected (for example in an empty notebook). The grid is shown in place of a note's editor.
 msgid "Select a note first, then show the grid."
 msgstr "ノートを選んでから、グリッドを表示してください。"
 
-#: src/ui/i18n.ts:97
+#: src/ui/i18n.ts:99
 #. Message when the grid is asked for from a note opened in a separate window.
 msgid "The grid can only be shown in the main window."
 msgstr "グリッドはメインウィンドウでだけ表示できます。"
-
-#: src/ui/i18n.ts:99
-#. Message when the grid is asked for just after Joplin started, before it is ready.
-msgid "The grid is not ready yet. Wait a moment and try again."
-msgstr "グリッドの準備ができていません。少し待ってから、もう一度試してください。"

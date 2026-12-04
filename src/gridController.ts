@@ -150,6 +150,7 @@ export async function registerGrid(options: GridOptions): Promise<Grid> {
 			dateFormat,
 			now: start,
 			look: settings.grid,
+			colors: settings.gridColors,
 		}, strings));
 		const lastDraw = `${notes.length} notes, ${thumbnails.rendered} drawn, fetch ${fetched - start} ms, render ${rendered - fetched} ms, kept ${renderer.size()}`;
 		log(`grid drawn: ${lastDraw}${thumbnails.errors.length ? `, ${thumbnails.errors.length} failed` : ''}`);

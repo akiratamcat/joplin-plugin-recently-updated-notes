@@ -1,5 +1,5 @@
 import { displayTitle, Folder, folderPath, RecentNote } from '../notes/noteSource';
-import { gridStyle, GridValues } from '../settingsSpec';
+import { ColorValues, gridStyle, GridValues } from '../settingsSpec';
 import { PluginAsset, Thumbnail } from '../thumbnails/thumbnailRenderer';
 import { DateDisplay, DateTimeFormat, formatNoteDate } from './dateFormat';
 import { escapeHtml } from './html';
@@ -28,6 +28,7 @@ export interface GridInput {
 	now: number;
 	// The grid settings (advanced settings, U-22).
 	look: GridValues;
+	colors: ColorValues;
 }
 
 const PATH_SEPARATOR = ' > ';
@@ -90,7 +91,7 @@ export function gridHtml(input: GridInput, strings: Strings): string {
 	// must not end the <script> element.
 	const css = input.cssStrings.join('\n').replace(/<\/style/gi, '<\\/style');
 	const assets = JSON.stringify(input.pluginAssets).replace(/</g, '\\u003c');
-	return `<div class="rg-root" style="${escapeHtml(gridStyle(input.look))}">`
+	return `<div class="rg-root" style="${escapeHtml(gridStyle(input.look, input.colors))}">`
 		+ header(strings, true)
 		+ more
 		+ `<style>${css}</style>`
