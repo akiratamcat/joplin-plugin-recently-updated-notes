@@ -2,7 +2,7 @@
 	"manifest_version": 1,
 	"id": "io.github.akiratamcat.recently-updated-notes",
 	"app_min_version": "3.7",
-	"version": "0.8.2",
+	"version": "0.9.0",
 	"name": "Recently Updated Notes",
 	"description": "Find and reopen the notes you updated recently, in a list or as thumbnails. / 最近更新したノートを、一覧やサムネイルで見つけて開けます。",
 	"author": "akiratamcat",
@@ -18,7 +18,20 @@
 	"categories": [
 		"productivity"
 	],
-	"screenshots": [],
+	"screenshots": [
+		{
+			"src": "docs/images/screen-capture-light-theme.png",
+			"label": "The list of recently updated notes in a panel and the grid of thumbnails in the editor area (light theme)"
+		},
+		{
+			"src": "docs/images/screen-capture-dark-theme.png",
+			"label": "The panel and the grid in the dark theme"
+		},
+		{
+			"src": "docs/images/screen-capture-light-theme-Japanese.png",
+			"label": "The panel and the grid with the Japanese user interface"
+		}
+	],
 	"icons": {},
 	"promo_tile": {},
 	"platforms": [

@@ -11,371 +11,371 @@ msgstr ""
 #: src/ui/i18n.ts:101
 #. Message when the grid is asked for just after Joplin started, before it is ready.
 msgid "The grid is not ready yet. Wait a moment and try again."
-msgstr ""
+msgstr "La griglia non è ancora pronta. Attendi un momento e riprova."
 
 #: src/ui/i18n.ts:104
 #. Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
 msgid "The settings for the font sizes of the panel and the look of the grid are under \"Show Advanced Settings\"."
-msgstr ""
+msgstr "Le impostazioni per le dimensioni del carattere del pannello e per l’aspetto della griglia si trovano in «Mostra opzioni avanzate»."
 
 #: src/ui/i18n.ts:107
 #. Setting: whether the button that shows the grid is on the toolbar above the note.
 msgid "Show the grid button on the note toolbar"
-msgstr ""
+msgstr "Mostra il pulsante della griglia nella barra degli strumenti della nota"
 
 #: src/ui/i18n.ts:108
 msgid "Maximum number of notes"
-msgstr ""
+msgstr "Numero massimo di note"
 
 #: src/ui/i18n.ts:110
 #. Setting: how the notes to show are chosen (the newest ones, or the ones updated within some days).
 msgid "Notes to show"
-msgstr ""
+msgstr "Note da mostrare"
 
 #: src/ui/i18n.ts:111
 msgid "Number of days"
-msgstr ""
+msgstr "Numero di giorni"
 
 #: src/ui/i18n.ts:113
 #. Setting: show dates as "5 minutes ago" or as a date and time.
 msgid "Date display"
-msgstr ""
+msgstr "Visualizzazione della data"
 
 #: src/ui/i18n.ts:114
 msgid "Show to-dos"
-msgstr ""
+msgstr "Mostra attività"
 
 #: src/ui/i18n.ts:116
 #. The panel settings start with "Panel:" so that they are easy to find among the advanced settings.
 msgid "Panel: font size of the note title (px)"
-msgstr ""
+msgstr "Pannello: dimensione del carattere del titolo della nota (px)"
 
 #: src/ui/i18n.ts:117
 msgid "Panel: font size of the date (px)"
-msgstr ""
+msgstr "Pannello: dimensione del carattere della data (px)"
 
 #: src/ui/i18n.ts:118
 msgid "Panel: font size of the notebook (px)"
-msgstr ""
+msgstr "Pannello: dimensione del carattere del taccuino (px)"
 
 #: src/ui/i18n.ts:120
 #. The grid settings start with "Grid:" so that they are easy to find among the advanced settings.
 msgid "Grid: minimum card width (px)"
-msgstr ""
+msgstr "Griglia: larghezza minima delle schede (px)"
 
 #: src/ui/i18n.ts:121
 msgid "Grid: space between cards (px)"
-msgstr ""
+msgstr "Griglia: spazio tra le schede (px)"
 
 #: src/ui/i18n.ts:122
 msgid "Grid: thumbnail height (px)"
-msgstr ""
+msgstr "Griglia: altezza dell’anteprima (px)"
 
 #: src/ui/i18n.ts:123
 msgid "Grid: thumbnail scale (%)"
-msgstr ""
+msgstr "Griglia: scala dell’anteprima (%)"
 
 #: src/ui/i18n.ts:124
 msgid "Grid: thumbnail padding at the top and bottom (px)"
-msgstr ""
+msgstr "Griglia: margine interno dell’anteprima sopra e sotto (px)"
 
 #: src/ui/i18n.ts:125
 msgid "Grid: thumbnail padding on the left and right (px)"
-msgstr ""
+msgstr "Griglia: margine interno dell’anteprima a sinistra e a destra (px)"
 
 #: src/ui/i18n.ts:126
 msgid "Grid: lines drawn in a thumbnail"
-msgstr ""
+msgstr "Griglia: righe disegnate in un’anteprima"
 
 #: src/ui/i18n.ts:127
 msgid "Grid: characters drawn in a thumbnail"
-msgstr ""
+msgstr "Griglia: caratteri disegnati in un’anteprima"
 
 #: src/ui/i18n.ts:129
 #. The text under each thumbnail: the note title, then the date and the notebook name.
 msgid "Grid: font size of the note title (px)"
-msgstr ""
+msgstr "Griglia: dimensione del carattere del titolo della nota (px)"
 
 #: src/ui/i18n.ts:130
 msgid "Grid: font size of the date and notebook (px)"
-msgstr ""
+msgstr "Griglia: dimensione del carattere di data e taccuino (px)"
 
 #: src/ui/i18n.ts:131
 msgid "Grid: strength of the date and notebook (%)"
-msgstr ""
+msgstr "Griglia: intensità di data e taccuino (%)"
 
 #: src/ui/i18n.ts:132
 msgid "Grid: line spacing of the text under the thumbnail (%)"
-msgstr ""
+msgstr "Griglia: interlinea del testo sotto l’anteprima (%)"
 
 #: src/ui/i18n.ts:133
 msgid "Grid: padding around the text under the thumbnail (px)"
-msgstr ""
+msgstr "Griglia: margine attorno al testo sotto l’anteprima (px)"
 
 #: src/ui/i18n.ts:134
 msgid "Panel: background color"
-msgstr ""
+msgstr "Pannello: colore di sfondo"
 
 #: src/ui/i18n.ts:136
 #. Setting: the background of the row of the note open in the editor.
 msgid "Panel: background color of the note shown now"
-msgstr ""
+msgstr "Pannello: colore di sfondo della nota mostrata"
 
 #: src/ui/i18n.ts:138
 #. Setting: the background of the row the mouse pointer is over.
 msgid "Panel: background color under the mouse pointer"
-msgstr ""
+msgstr "Pannello: colore di sfondo sotto il puntatore del mouse"
 
 #: src/ui/i18n.ts:139
 msgid "Grid: background color"
-msgstr ""
+msgstr "Griglia: colore di sfondo"
 
 #: src/ui/i18n.ts:141
 #. Setting: the color of the line around each card (a note) in the grid.
 msgid "Grid: frame color of the cards"
-msgstr ""
+msgstr "Griglia: colore del bordo delle schede"
 
 #: src/ui/i18n.ts:143
 #. Setting: the color of the line around the card of the note open in the editor.
 msgid "Grid: frame color of the note shown now"
-msgstr ""
+msgstr "Griglia: colore del bordo della nota mostrata"
 
 #: src/ui/i18n.ts:146
 msgid "Without the button, the grid can still be shown from the Tools menu and with Joplin's button that toggles the editors. Restart Joplin to apply a change."
-msgstr ""
+msgstr "Anche senza il pulsante, la griglia si può mostrare dal menu «Strumenti» e con il pulsante «Attiva/disattiva editor» di Joplin. Riavvia Joplin per applicare una modifica."
 
 #: src/ui/i18n.ts:147
 msgid "The most notes shown in the panel's list and in the grid."
-msgstr ""
+msgstr "Il numero massimo di note mostrate nell’elenco del pannello e nella griglia."
 
 #: src/ui/i18n.ts:148
 msgid "Either way, no more notes than the maximum number are shown."
-msgstr ""
+msgstr "In entrambi i casi non vengono mostrate più note del numero massimo."
 
 #: src/ui/i18n.ts:149
 msgid "Used when notes updated within a number of days are shown: the notes updated in the last N × 24 hours."
-msgstr ""
+msgstr "Usato quando si mostrano le note aggiornate entro un numero di giorni: le note aggiornate nelle ultime N × 24 ore."
 
 #: src/ui/i18n.ts:150
 msgid "Dates and times follow the formats set in the General section of Joplin's options."
-msgstr ""
+msgstr "Date e ore seguono i formati impostati nella sezione «Generale» delle opzioni di Joplin."
 
 #: src/ui/i18n.ts:151
 msgid "Show to-dos in the list and in the grid, both open and completed ones."
-msgstr ""
+msgstr "Mostra le attività nell’elenco e nella griglia, sia aperte sia completate."
 
 #: src/ui/i18n.ts:152
 msgid "The size of the note title in the panel's list."
-msgstr ""
+msgstr "La dimensione del titolo della nota nell’elenco del pannello."
 
 #: src/ui/i18n.ts:153
 msgid "The size of the date in the panel's list."
-msgstr ""
+msgstr "La dimensione della data nell’elenco del pannello."
 
 #: src/ui/i18n.ts:154
 msgid "The size of the notebook name in the panel's list."
-msgstr ""
+msgstr "La dimensione del nome del taccuino nell’elenco del pannello."
 
 #: src/ui/i18n.ts:155
 msgid "The narrowest a card can be. As many columns as fit at this width are shown, and the remaining width is shared by the cards. A smaller value gives more columns."
-msgstr ""
+msgstr "La larghezza minima di una scheda. Vengono mostrate tante colonne quante ne entrano a questa larghezza, e la larghezza rimanente è suddivisa tra le schede. Un valore più piccolo dà più colonne."
 
 #: src/ui/i18n.ts:156
 msgid "The gap between the cards."
-msgstr ""
+msgstr "Lo spazio tra le schede."
 
 #: src/ui/i18n.ts:157
 msgid "The height of the thumbnail frame. What does not fit is cut off at the bottom."
-msgstr ""
+msgstr "L’altezza della cornice dell’anteprima. Ciò che non entra viene tagliato in basso."
 
 #: src/ui/i18n.ts:158
 msgid "How much the note is shrunk after it is drawn. The note is drawn at the card width divided by this scale. A larger value shows the content larger in the same frame, with fewer characters per line."
-msgstr ""
+msgstr "Quanto viene rimpicciolita la nota dopo essere stata disegnata. La nota viene disegnata alla larghezza della scheda divisa per questa scala. Un valore più grande mostra il contenuto più grande nella stessa cornice, con meno caratteri per riga."
 
 #: src/ui/i18n.ts:159
 msgid "The space inside the thumbnail above and below the note, before it is shrunk."
-msgstr ""
+msgstr "Lo spazio all’interno dell’anteprima sopra e sotto la nota, prima del rimpicciolimento."
 
 #: src/ui/i18n.ts:160
 msgid "The space inside the thumbnail on the left and right of the note, before it is shrunk."
-msgstr ""
+msgstr "Lo spazio all’interno dell’anteprima a sinistra e a destra della nota, prima del rimpicciolimento."
 
 #: src/ui/i18n.ts:161
 msgid "The most lines from the start of the note drawn in a thumbnail (Markdown notes). More lines take longer to draw."
-msgstr ""
+msgstr "Il numero massimo di righe dall’inizio della nota disegnate in un’anteprima (note Markdown). Più righe richiedono più tempo per essere disegnate."
 
 #: src/ui/i18n.ts:162
 msgid "The most characters from the start of the note drawn in a thumbnail. HTML notes get up to twice as many. More characters take longer to draw."
-msgstr ""
+msgstr "Il numero massimo di caratteri dall’inizio della nota disegnati in un’anteprima. Le note HTML ne ricevono fino al doppio. Più caratteri richiedono più tempo per essere disegnati."
 
 #: src/ui/i18n.ts:163
 msgid "The size of the note title under the thumbnail."
-msgstr ""
+msgstr "La dimensione del titolo della nota sotto l’anteprima."
 
 #: src/ui/i18n.ts:164
 msgid "The size of the date and the notebook name under the thumbnail."
-msgstr ""
+msgstr "La dimensione della data e del nome del taccuino sotto l’anteprima."
 
 #: src/ui/i18n.ts:165
 msgid "100 is as strong as the note title. A smaller value is fainter."
-msgstr ""
+msgstr "100 è intenso quanto il titolo della nota. Un valore più piccolo è più tenue."
 
 #: src/ui/i18n.ts:166
 msgid "The height of each line (CSS line-height), relative to the font size. The font size does not change: a larger value adds space between the lines."
-msgstr ""
+msgstr "L’altezza di ogni riga (CSS line-height), rispetto alla dimensione del carattere. La dimensione del carattere non cambia: un valore più grande aggiunge spazio tra le righe."
 
 #: src/ui/i18n.ts:167
 msgid "The space around the note title, the date and the notebook name."
-msgstr ""
+msgstr "Lo spazio attorno al titolo della nota, alla data e al nome del taccuino."
 
 #: src/ui/i18n.ts:170
 #. Description of every color setting. Keep "var(--joplin-divider-color)" and "#888888" as they are.
 msgid "A CSS color: one of Joplin's theme colors such as var(--joplin-divider-color), or a color such as #888888. Leave it empty for the default."
-msgstr ""
+msgstr "Un colore CSS: uno dei colori del tema di Joplin, come var(--joplin-divider-color), oppure un colore come #888888. Lascia vuoto per il valore predefinito."
 
 #: src/ui/i18n.ts:172
 #. End of the description of a color setting. {value} is a CSS color such as var(--joplin-color); no period after it, so that it can be copied.
 msgid "Default: {value}"
-msgstr ""
+msgstr "Predefinito: {value}"
 
 #: src/ui/i18n.ts:174
 #. Choice of the setting "Notes to show".
 msgid "The newest notes, up to the maximum number"
-msgstr ""
+msgstr "Le note più recenti, fino al numero massimo"
 
 #: src/ui/i18n.ts:176
 #. Choice of the setting "Notes to show".
 msgid "Notes updated within the number of days (up to the maximum number)"
-msgstr ""
+msgstr "Note aggiornate entro il numero di giorni (fino al numero massimo)"
 
 #: src/ui/i18n.ts:178
 #. Choice of the setting "Date display", e.g. "5 minutes ago".
 msgid "Relative (5 minutes ago)"
-msgstr ""
+msgstr "Relativa (5 minuti fa)"
 
 #: src/ui/i18n.ts:180
 #. Choice of the setting "Date display".
 msgid "Date and time"
-msgstr ""
+msgstr "Data e ora"
 
 #: src/ui/i18n.ts:182
 #. The default of an on/off setting (checked).
 msgid "On"
-msgstr ""
+msgstr "Attivo"
 
 #: src/ui/i18n.ts:187
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} px (from {min} to {max})."
-msgstr ""
+msgstr "Predefinito: {value} px (da {min} a {max})."
 
 #: src/ui/i18n.ts:189
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value}% (from {min} to {max})."
-msgstr ""
+msgstr "Predefinito: {value}% (da {min} a {max})."
 
 #: src/ui/i18n.ts:191
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} lines (from {min} to {max})."
-msgstr ""
+msgstr "Predefinito: {value} righe (da {min} a {max})."
 
 #: src/ui/i18n.ts:193
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} characters (from {min} to {max})."
-msgstr ""
+msgstr "Predefinito: {value} caratteri (da {min} a {max})."
 
 #: src/ui/i18n.ts:195
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} notes (from {min} to {max})."
-msgstr ""
+msgstr "Predefinito: {value} note (da {min} a {max})."
 
 #: src/ui/i18n.ts:197
 #. End of a setting's description. {value}, {min} and {max} are numbers.
 msgid "Default: {value} days (from {min} to {max})."
-msgstr ""
+msgstr "Predefinito: {value} giorni (da {min} a {max})."
 
 #: src/ui/i18n.ts:201
 #. End of a setting's description. {choice} is the default choice or "On".
 msgid "Default: {choice}."
-msgstr ""
+msgstr "Predefinito: {choice}."
 
 #: src/ui/i18n.ts:71
 #. Command (menu item, toolbar button): shows the notes as cards with thumbnails in the editor area.
 msgid "Show recently updated notes as a grid"
-msgstr ""
+msgstr "Mostra le note aggiornate di recente in una griglia"
 
 #: src/ui/i18n.ts:73
 #. Command (menu item): shows or hides the panel with the list of notes.
 msgid "Toggle the recently updated notes panel"
-msgstr ""
+msgstr "Attiva/disattiva il pannello delle note aggiornate di recente"
 
 #: src/ui/i18n.ts:74
 msgid "Refresh"
-msgstr ""
+msgstr "Aggiorna"
 
 #: src/ui/i18n.ts:75
 msgid "Close"
-msgstr ""
+msgstr "Chiudi"
 
 #: src/ui/i18n.ts:77
 #. Shown instead of the title of a note that has no title.
 msgid "(Untitled)"
-msgstr ""
+msgstr "(Senza titolo)"
 
 #: src/ui/i18n.ts:79
 #. Date of a note updated less than a minute ago (other dates are e.g. "5 minutes ago").
 msgid "Just now"
-msgstr ""
+msgstr "Proprio ora"
 
 #: src/ui/i18n.ts:81
 #. Heading of the panel with the list of notes.
 msgid "Recently updated notes"
-msgstr ""
+msgstr "Note aggiornate di recente"
 
 #: src/ui/i18n.ts:83
 #. Under the list when it was cut. {limit} is the setting "Maximum number of notes".
 msgid "There are more notes (the list stops at the maximum number of notes, {limit})."
-msgstr ""
+msgstr "Ci sono altre note (l’elenco si ferma al numero massimo di note, {limit})."
 
 #: src/ui/i18n.ts:85
 #. Under the list when it was cut. {count} is the setting "Number of days"; {limit} is the setting "Maximum number of notes".
 msgid "There are more notes updated within {count} day (the list stops at the maximum number of notes, {limit})."
 msgid_plural "There are more notes updated within {count} days (the list stops at the maximum number of notes, {limit})."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ci sono altre note aggiornate entro {count} giorno (l’elenco si ferma al numero massimo di note, {limit})."
+msgstr[1] "Ci sono altre note aggiornate entro {count} giorni (l’elenco si ferma al numero massimo di note, {limit})."
 
 #: src/ui/i18n.ts:87
 #. Shown instead of the list when there is no note.
 msgid "No notes."
-msgstr ""
+msgstr "Nessuna nota."
 
 #: src/ui/i18n.ts:89
 #. Shown instead of the list when no note was updated within the number of days ({count}, the setting "Number of days").
 msgid "No notes were updated within {count} day."
 msgid_plural "No notes were updated within {count} days."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Nessuna nota è stata aggiornata entro {count} giorno."
+msgstr[1] "Nessuna nota è stata aggiornata entro {count} giorni."
 
 #: src/ui/i18n.ts:91
 #. Shown in the thumbnail of a note whose body is empty.
 msgid "(No content)"
-msgstr ""
+msgstr "(Nessun contenuto)"
 
 #: src/ui/i18n.ts:93
 #. Shown in the grid while it is being drawn.
 msgid "Loading…"
-msgstr ""
+msgstr "Caricamento…"
 
 #: src/ui/i18n.ts:95
 #. Shown in the grid when the notes could not be read. {error} is the error message (English).
 msgid "The notes could not be shown: {error}"
-msgstr ""
+msgstr "Impossibile mostrare le note: {error}"
 
 #: src/ui/i18n.ts:97
 #. Message when the grid is asked for while no note is selected (for example in an empty notebook). The grid is shown in place of a note's editor.
 msgid "Select a note first, then show the grid."
-msgstr ""
+msgstr "Seleziona prima una nota, poi mostra la griglia."
 
 #: src/ui/i18n.ts:99
 #. Message when the grid is asked for from a note opened in a separate window.
 msgid "The grid can only be shown in the main window."
-msgstr ""
+msgstr "La griglia può essere mostrata solo nella finestra principale."

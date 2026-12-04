@@ -142,7 +142,7 @@ msgstr "グリッド：表示中のノートのカードの枠線の色"
 
 #: src/ui/i18n.ts:146
 msgid "Without the button, the grid can still be shown from the Tools menu and with Joplin's button that toggles the editors. Restart Joplin to apply a change."
-msgstr "ボタンを表示しなくても、「ツール」メニューや Joplin の「エディタの切り替え」ボタンからグリッドを表示できます。変更は Joplin を再起動すると反映されます。"
+msgstr "ボタンを表示しなくても、「ツール」メニューや Joplin の「エディターの切り替え」ボタンからグリッドを表示できます。変更は Joplin を再起動すると反映されます。"
 
 #: src/ui/i18n.ts:147
 msgid "The most notes shown in the panel's list and in the grid."

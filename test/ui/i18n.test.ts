@@ -48,7 +48,20 @@ describe('stringsFor', () => {
 		expect(s.pluginName).toBe('Recently Updated Notes');
 	});
 
-	test('a language without a translation yet stays in English', () => {
-		expect(stringsFor('de_DE').close).toBe('Close');
+	test('the other languages (stage 8)', () => {
+		expect(stringsFor('de_DE').close).toBe('Schließen');
+		expect(stringsFor('zh_HK').refresh).toBe('重新整理');
+		expect(stringsFor('ru_RU').pluginName).toBe('Recently Updated Notes');
+	});
+
+	test('Russian has three plural forms', () => {
+		const s = stringsFor('ru_RU');
+		expect(s.noNotesWithinDays(1)).toBe('За 1 день не обновлено ни одной заметки.');
+		expect(s.noNotesWithinDays(3)).toBe('За 3 дня не обновлено ни одной заметки.');
+		expect(s.noNotesWithinDays(7)).toBe('За 7 дней не обновлено ни одной заметки.');
+	});
+
+	test('a language without a translation stays in English', () => {
+		expect(stringsFor('nl_NL').close).toBe('Close');
 	});
 });

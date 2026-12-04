@@ -248,6 +248,8 @@ Note History Diff の `editorViewController.ts`（1.2.1）の仕組みを使う�
 | `src/webview/panel.js`・`panel.css` | パネルの webview。クリックを本体へ伝える | `webviewApi.postMessage` |
 | `src/webview/grid.js`・`grid.css` | グリッドの webview。クリック、表示されたこと（`shown`）、追加ファイルの読み込み | `webviewApi.postMessage` |
 | `scripts/make-test-notes.mjs` | 手動テスト用のノートをフォルダーに書き出す（D-9）。Joplin の「インポート → MD - Markdown (Directory)」で取り込む。ファイルの更新日時をずらして、相対表示と日数の絞り込みを確かめられるようにする（`npm run test-notes`） | ― |
+| `scripts/make-sample-notes.mjs` | README とプラグインのページのスクリーンショット用のサンプルノート 50 件をフォルダーに書き出す（`npm run sample-notes`）。利用者自身のノートを写さないため。Joplin の「インポート → MD - Markdown + Front Matter (Directory)」で取り込む。Front Matter の `updated` で更新日時（当日から 14 日前まで）、`completed?` で To-Do、`tags` でタグを付ける。画像 5 枚もスクリプトが描く（段階 8） | ― |
+| `scripts/readme.mjs` | `README.ja.md` を `README.md` の後半（日本語）に写す（`npm run readme`）。`npm test` で `README.md` が古くないかを確かめる（`readme:check`）。Note History Diff と同じ（段階 8） | ― |
 | `scripts/i18n-*.mjs` | PO ファイルの抽出・変換・確認（Note History Diff と同じ） | ― |
 
 - 試作のファイル（`src/prototype/`）は、本番のファイルに置き換えたあとで消す。テスト用ノートを作るコマンドは、本番のプラグインには入れない（D-9）。
