@@ -1,6 +1,6 @@
 {
   "name": "joplin-plugin-recently-updated-notes",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Find and reopen the notes you updated recently, in a list or as thumbnails. / 最近更新したノートを、一覧やサムネイルで見つけて開けます。",
   "repository": {
     "type": "git",

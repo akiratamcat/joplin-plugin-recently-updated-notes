@@ -103,6 +103,8 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 		// TRANSLATORS: Description of the plugin's section in Joplin's options. "Show Advanced Settings" is the button of Joplin's options; use the same words as Joplin in your language.
 		settingsSectionDescription: t._('The settings for the font sizes of the panel and the look of the grid are under "Show Advanced Settings".'),
 		settingLabel: {
+			// TRANSLATORS: Setting: whether the button that shows the grid is on the toolbar above the note.
+			showToolbarButton: t._('Show the grid button on the note toolbar'),
 			maxNotes: t._('Maximum number of notes'),
 			// TRANSLATORS: Setting: how the notes to show are chosen (the newest ones, or the ones updated within some days).
 			filterMode: t._('Notes to show'),
@@ -141,6 +143,7 @@ export function stringsFor(joplinLocale: string | null | undefined): Strings {
 			gridCurrentBorderColor: t._('Grid: frame color of the note shown now'),
 		},
 		settingDescription: {
+			showToolbarButton: t._('Without the button, the grid can still be shown from the Tools menu and with Joplin\'s button that toggles the editors. Restart Joplin to apply a change.'),
 			maxNotes: t._('The most notes shown in the panel\'s list and in the grid.'),
 			filterMode: t._('Either way, no more notes than the maximum number are shown.'),
 			filterDays: t._('Used when notes updated within a number of days are shown: the notes updated in the last N × 24 hours.'),

@@ -2,7 +2,7 @@ import joplin from 'api';
 import { SettingItemType } from 'api/types';
 import {
 	ColorSpec, DATE_DISPLAY_DEFAULT, DATE_DISPLAY_KEY, FILTER_DAYS, FILTER_MODE_DEFAULT, FILTER_MODE_KEY, GRID_COLOR_KEYS, GRID_COLOR_SPECS,
-	GRID_KEYS, GRID_SPECS, IntSpec, LIST_KEYS, PANEL_COLOR_KEYS, PANEL_COLOR_SPECS, PANEL_KEYS, PANEL_SPECS, ListFilter, listFilterFrom, MAX_NOTES, SECTION, Settings, settingsFrom, SHOW_TODOS_DEFAULT, SHOW_TODOS_KEY,
+	GRID_KEYS, GRID_SPECS, IntSpec, SHOW_TOOLBAR_BUTTON_DEFAULT, SHOW_TOOLBAR_BUTTON_KEY, LIST_KEYS, PANEL_COLOR_KEYS, PANEL_COLOR_SPECS, PANEL_KEYS, PANEL_SPECS, ListFilter, listFilterFrom, MAX_NOTES, SECTION, Settings, settingsFrom, SHOW_TODOS_DEFAULT, SHOW_TODOS_KEY,
 } from './settingsSpec';
 import { DateTimeFormat } from './ui/dateFormat';
 import { Strings, stringsFor, ValueUnit } from './ui/i18n';
@@ -57,6 +57,16 @@ export async function registerSettings(strings: Strings) {
 	const filterChoices = { count: strings.filterModeCount, days: strings.filterModeDays };
 	const dateChoices = { relative: strings.dateDisplayRelative, absolute: strings.dateDisplayAbsolute };
 	const items: Record<string, any> = {
+		// First (U-28). Joplin lists the settings in the order they are registered.
+		[SHOW_TOOLBAR_BUTTON_KEY]: {
+			value: SHOW_TOOLBAR_BUTTON_DEFAULT,
+			type: SettingItemType.Bool,
+			section: SECTION,
+			public: true,
+			advanced: false,
+			label: strings.settingLabel[SHOW_TOOLBAR_BUTTON_KEY],
+			description: withDefault(strings.settingDescription[SHOW_TOOLBAR_BUTTON_KEY], strings.defaultChoice(strings.on)),
+		},
 		[MAX_NOTES.key]: intItem(MAX_NOTES, strings, 'notes', false),
 		[FILTER_MODE_KEY]: {
 			value: FILTER_MODE_DEFAULT,
@@ -106,7 +116,7 @@ export async function registerSettings(strings: Strings) {
 	await joplin.settings.registerSettings(items);
 }
 
-const ALL_KEYS = [...LIST_KEYS, ...PANEL_KEYS, ...PANEL_COLOR_KEYS, ...GRID_KEYS, ...GRID_COLOR_KEYS];
+const ALL_KEYS = [SHOW_TOOLBAR_BUTTON_KEY, ...LIST_KEYS, ...PANEL_KEYS, ...PANEL_COLOR_KEYS, ...GRID_KEYS, ...GRID_COLOR_KEYS];
 
 export async function readSettings(): Promise<Settings> {
 	let raw: Record<string, unknown> = {};

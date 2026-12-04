@@ -16,6 +16,10 @@ export interface IntSpec {
 }
 
 // Basic settings (requirements F-7, defaults U-8). Up to 200 notes (U-25).
+// First of all: whether the note toolbar has the grid button (U-28). Read only
+// when the plugin starts: Joplin has no way to remove a plugin's button.
+export const SHOW_TOOLBAR_BUTTON_KEY = 'showToolbarButton';
+export const SHOW_TOOLBAR_BUTTON_DEFAULT = true;
 export const MAX_NOTES: IntSpec = { key: 'maxNotes', value: 20, minimum: 5, maximum: 200, step: 1 };
 export const FILTER_MODE_KEY = 'filterMode';
 export const FILTER_DAYS: IntSpec = { key: 'filterDays', value: 7, minimum: 1, maximum: 365, step: 1 };
@@ -106,6 +110,7 @@ export type PanelValues = Record<string, number>;
 export type ColorValues = Record<string, string>;
 
 export interface Settings {
+	showToolbarButton: boolean;
 	maxNotes: number;
 	filterMode: FilterMode;
 	filterDays: number;
@@ -155,6 +160,7 @@ export function settingsFrom(raw: Record<string, unknown>): Settings {
 	const grid: GridValues = {};
 	for (const spec of GRID_SPECS) grid[spec.key] = clampInt(spec, raw[spec.key]);
 	return {
+		showToolbarButton: typeof raw[SHOW_TOOLBAR_BUTTON_KEY] === 'boolean' ? raw[SHOW_TOOLBAR_BUTTON_KEY] as boolean : SHOW_TOOLBAR_BUTTON_DEFAULT,
 		maxNotes: clampInt(MAX_NOTES, raw[MAX_NOTES.key]),
 		filterMode: raw[FILTER_MODE_KEY] === 'days' ? 'days' : raw[FILTER_MODE_KEY] === 'count' ? 'count' : FILTER_MODE_DEFAULT,
 		filterDays: clampInt(FILTER_DAYS, raw[FILTER_DAYS.key]),

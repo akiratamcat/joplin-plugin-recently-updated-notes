@@ -5,7 +5,7 @@ import { log } from './log';
 import { ChangeWatcher } from './notes/changeWatcher';
 import { connectChangeTriggers } from './notes/changeTriggers';
 import { createListPanel, ListPanel } from './panelController';
-import { GRID_COLOR_KEYS, GRID_KEYS, loadStrings, LIST_KEYS, PANEL_COLOR_KEYS, PANEL_KEYS, registerSettings } from './settings';
+import { GRID_COLOR_KEYS, GRID_KEYS, loadStrings, LIST_KEYS, PANEL_COLOR_KEYS, PANEL_KEYS, readSettings, registerSettings } from './settings';
 
 // Starts the plugin (design section 5): the settings, the list panel (2.1),
 // the grid (2.2), the change watcher that updates both (4.2), and the entry
@@ -89,8 +89,14 @@ joplin.plugins.register({
 		], MenuItemLocation.Tools);
 		// View: the panel, where other panel plugins put theirs.
 		await joplin.views.menuItems.create('recentlyUpdatedNotes.togglePanelViewMenu', TOGGLE_PANEL_COMMAND, MenuItemLocation.View);
-		// The note toolbar: the grid, next to Note History Diff's button.
-		await joplin.views.toolbarButtons.create('recentlyUpdatedNotes.showGridButton', SHOW_GRID_COMMAND, ToolbarButtonLocation.NoteToolbar);
+		// The note toolbar: the grid, next to Note History Diff's button. Only
+		// when the setting is on (U-28): a button cannot be removed, so a change
+		// of the setting is applied when Joplin starts again.
+		if ((await readSettings()).showToolbarButton) {
+			await joplin.views.toolbarButtons.create('recentlyUpdatedNotes.showGridButton', SHOW_GRID_COMMAND, ToolbarButtonLocation.NoteToolbar);
+		} else {
+			log('notes', 'toolbar button off');
+		}
 
 		log('notes', 'plugin started');
 	},

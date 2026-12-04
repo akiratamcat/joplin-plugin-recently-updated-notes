@@ -18,6 +18,12 @@ describe('clampInt', () => {
 });
 
 describe('settingsFrom', () => {
+	test('the toolbar button: on by default, off only for false', () => {
+		expect(settingsFrom({}).showToolbarButton).toBe(true);
+		expect(settingsFrom({ showToolbarButton: false }).showToolbarButton).toBe(false);
+		expect(settingsFrom({ showToolbarButton: 'no' }).showToolbarButton).toBe(true);
+	});
+
 	test('defaults (requirements F-7, U-8)', () => {
 		const s = settingsFrom({});
 		expect(s.maxNotes).toBe(20);
@@ -126,9 +132,9 @@ describe('colorValue', () => {
 
 describe('setting texts', () => {
 	test('every setting has a label and a description in English and Japanese', () => {
-		const keys = ['maxNotes', 'filterMode', 'filterDays', 'dateDisplay', 'showTodos', ...[...PANEL_SPECS, ...GRID_SPECS].map(s => s.key)];
+		const keys = ['showToolbarButton', 'maxNotes', 'filterMode', 'filterDays', 'dateDisplay', 'showTodos', ...[...PANEL_SPECS, ...GRID_SPECS].map(s => s.key)];
 		const colorKeys = [...PANEL_COLOR_SPECS, ...GRID_COLOR_SPECS].map(s => s.key);
-		expect(keys.length + colorKeys.length).toBe(27);
+		expect(keys.length + colorKeys.length).toBe(28);
 		for (const locale of ['en', 'ja_JP']) {
 			const s = stringsFor(locale);
 			for (const key of [...keys, ...colorKeys]) expect(s.settingLabel[key]).toBeTruthy();
